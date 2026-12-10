@@ -21,6 +21,8 @@
       --accent-text: #14532d;
       --amber-bg: #fef3c7;
       --amber-text: #92400e;
+      --blue-bg: #eff6ff;
+      --blue-text: #1e40af;
       --radius: 14px;
       --max-w: 1140px;
     }
@@ -70,7 +72,7 @@
       box-shadow: 0 0 10px #22c55e;
     }
     .brand span { color: #94a3b8; font-weight: 500; }
-    nav { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+    nav { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
     nav a {
       text-decoration: none;
       color: #cbd5e1;
@@ -405,6 +407,15 @@
       background: var(--accent-soft);
       color: var(--accent-text);
     }
+    .badge-pub {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--blue-bg);
+      color: var(--blue-text);
+      border: 1px solid #bfdbfe;
+    }
     .exp-org { font-size: 0.9rem; font-weight: 600; color: var(--text-muted); margin-bottom: 14px; }
     .exp-list { padding-left: 18px; color: var(--text-muted); font-size: 0.93rem; }
     .exp-list li { margin-bottom: 8px; }
@@ -419,6 +430,55 @@
       border-top: 1px dashed var(--border);
     }
     @media (max-width: 720px) { .intern-gallery { grid-template-columns: 1fr; } }
+
+    /* Publications Grid */
+    .pub-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    @media (max-width: 820px) { .pub-grid { grid-template-columns: 1fr; } }
+    .pub-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid #2563eb;
+      border-radius: 14px;
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .pub-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text);
+      margin: 10px 0 6px;
+      line-height: 1.35;
+    }
+    .pub-venue {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .pub-authors {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .pub-authors strong { color: var(--text); text-decoration: underline; }
+    .pub-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--surface-muted);
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-top: 12px;
+    }
+    .pub-m-val { font-size: 0.95rem; font-weight: 800; color: #1d4ed8; }
+    .pub-m-lbl { font-size: 0.72rem; color: var(--text-muted); line-height: 1.25; }
 
     /* Skills & Education */
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
@@ -488,9 +548,10 @@
         Pham Thanh Tam <span>| Mechanical Engineer</span>
       </a>
       <nav>
-        <a href="#experience">Industry Experience</a>
+        <a href="#experience">Experience</a>
         <a href="#projects">Projects & Calculations</a>
-        <a href="#skills">Skills & Education</a>
+        <a href="#publications">Publications (2)</a>
+        <a href="#skills">Skills & Honors</a>
       </nav>
     </div>
   </header>
@@ -523,8 +584,8 @@
             <div class="metric-label">Viettel Robotics & Milwaukee Tool (TTI)</div>
           </div>
           <div class="metric-box">
-            <div class="metric-val">Published</div>
-            <div class="metric-label">Co-author in <em>Sensors and Materials</em> (2024)</div>
+            <div class="metric-val">2 Papers</div>
+            <div class="metric-label"><em>Sensors and Materials</em> (2024) & <em>IOS Press</em> (2023)</div>
           </div>
           <div class="metric-box">
             <div class="metric-val">NX • SW • ANSYS</div>
@@ -553,12 +614,12 @@
         <div class="step-card">
           <div class="step-num">04 • BUILD</div>
           <div class="step-title">Pilot Builds & PLM</div>
-          <div class="step-desc">EB/QB engineering builds, 3D printing rapid prototypes, and Teamcenter ECN control.</div>
+          <div class="step-desc">EB/QB engineering builds, SLA 3D printing prototypes, and Teamcenter ECN control.</div>
         </div>
         <div class="step-card">
           <div class="step-num">05 • IMPROVE</div>
           <div class="step-title">Testing & 8D / RCA</div>
-          <div class="step-desc">Minitab Cpk statistical analysis, 4-Blocks RCA, and iterative design countermeasures.</div>
+          <div class="step-desc">Minitab C<sub>pk</sub> statistical analysis, 4-Blocks RCA, and iterative design countermeasures.</div>
         </div>
       </div>
     </div>
@@ -601,7 +662,7 @@
           <li><strong>Poka-Yoke Assembly Fixture Design (Siemens NX):</strong> Engineered 3D-printed poka-yoke kitting and assembly fixtures with precision part-locating grooves to eliminate missing-part errors on Assembly Station C5A while minimizing filament usage.</li>
           <li><strong>Powertrain Teardown & Mechanical Benchmarking:</strong> Disassembled and analyzed the <em>M18 FUEL™ SURGE™ 1/4" Hex Hydraulic Driver</em> (Fluid-Drive hydraulic powertrain, POWERSTATE brushless motor, and impact mechanism) to map component interfaces.</li>
           <li><strong>Root Cause Analysis (4-Blocks / 8D & DoE):</strong> Investigated bit-retention instability on Model 2761-20; executed Design of Experiments (DoE) spring-swap trials and identified the 45° Asia-version sleeve cam draft angle (vs. 60° UL version) as the root cause, driving a sleeve geometry update.</li>
-          <li><strong>FAI Inspection & Statistical Process Control (Cpk):</strong> Managed First Article Inspection (FAI) submissions using CMM/VMM dimensional reports; collaborated with AQE engineers using Minitab Boxplot and Cpk capability analysis to stabilize batch tool performance.</li>
+          <li><strong>FAI Inspection & Statistical Process Control (C<sub>pk</sub>):</strong> Managed First Article Inspection (FAI) submissions using CMM/VMM dimensional reports; collaborated with AQE engineers using Minitab Boxplot and C<sub>pk</sub> capability analysis to stabilize batch tool performance.</li>
           <li><strong>Global NPD Engineering Builds & PLM:</strong> Tracked EB4, EB5, and QB7 pilot builds, managed test requests (LMS) and engineering drawings/ECNs in Siemens Teamcenter PLM, and coordinated weekly reviews with US and China engineering teams.</li>
         </ul>
 
@@ -633,7 +694,7 @@
           <div class="media-box">
             <img src="milwaukee-cpk.png" alt="Minitab Cpk & Boxplot Analysis" onclick="openLightbox(this.src, 'Minitab statistical analysis & cross-functional Cpk quality control workflow')" />
             <div class="media-caption">
-              <span>Minitab Boxplot & Cpk performance control study</span>
+              <span>Minitab Boxplot & C<sub>pk</sub> performance control study</span>
               <span class="zoom-hint">Click to zoom</span>
             </div>
           </div>
@@ -673,17 +734,17 @@
         <div class="project-body">
           <div class="project-details">
             <ul>
-              <li><strong>Kinematic & Structural Sizing:</strong> Calculated mold-opening stroke ($L_0 = 550\text{ mm}$), CT3 steel side-plate dimensions ($300 \times 550 \times 15\text{ mm}$), and hydraulic cylinder mounting geometry ($X_1 \approx 498\text{ mm}$) to maintain center-of-gravity stability during 90° mold rotation.</li>
-              <li><strong>FEA Durability Validation:</strong> Verified Top Plate, Core Plate, and Rotating Supports under clamping loads—confirming Core Plate peak Von-Mises stress of $0.954\text{ MPa}$ and max displacement of $0.0032\text{ mm}$ (well within yield limits).</li>
-              <li><strong>Electro-Hydraulic Power & Control Design:</strong> Sized the hydraulic power pack (V10-1S4B vane pump at $15\text{ L/min}$, $100\text{ bar}$, paired with a $3.0\text{ kW}$ / $1460\text{ rpm}$ motor) and designed the 3-cylinder 24V relay control circuit.</li>
+              <li><strong>Kinematic & Structural Sizing:</strong> Calculated mold-opening stroke (L<sub>0</sub> = 550 mm), CT3 steel side-plate dimensions (300 × 550 × 15 mm), and hydraulic cylinder mounting geometry (X<sub>1</sub> ≈ 498 mm) to maintain center-of-gravity stability during 90° mold rotation.</li>
+              <li><strong>FEA Durability Validation:</strong> Verified Top Plate, Core Plate, and Rotating Supports under clamping loads—confirming Core Plate peak Von-Mises stress of 0.954 MPa and max displacement of 0.0032 mm (well within yield limits).</li>
+              <li><strong>Electro-Hydraulic Power & Control Design:</strong> Sized the hydraulic power pack (V10-1S4B vane pump at 15 L/min, 100 bar, paired with a 3.0 kW / 1460 rpm motor) and designed the 3-cylinder 24V relay control circuit.</li>
               <li><strong>Machining & Commissioning:</strong> Fabricated structural weldments, machined precision bearing/guide fits, and assembled the physical prototype for functional clamping and tilt testing.</li>
             </ul>
 
             <div class="calc-panel">
               <div class="calc-title">Key Engineering Calculations & Simulation Results</div>
               <div class="calc-grid">
-                <div class="calc-item">Frame Span & Plates: <span>L0 = 550 mm (CT3)</span></div>
-                <div class="calc-item">Cylinder Mounting: <span>X1 ≈ 498 mm (l1 = 720 mm)</span></div>
+                <div class="calc-item">Frame Span & Plates: <span>L<sub>0</sub> = 550 mm (CT3)</span></div>
+                <div class="calc-item">Cylinder Mounting: <span>X<sub>1</sub> ≈ 498 mm (l<sub>1</sub> = 720 mm)</span></div>
                 <div class="calc-item">Hydraulic Actuators: <span>MF3 D50 • Stroke 500 mm</span></div>
                 <div class="calc-item">Pump & Motor: <span>15 L/min @ 100 bar • 3.0 kW</span></div>
                 <div class="calc-item">Core Plate Max Stress: <span>0.954 MPa (Von-Mises)</span></div>
@@ -854,20 +915,20 @@
         <div class="project-body">
           <div class="project-details">
             <ul>
-              <li><strong>Drivetrain & Gearbox Sizing:</strong> Calculated power transmission for a $14{,}800\text{ kg/h}$ mixing drum ($P_{lv} = 5.73\text{ kW}$, $n_{lv} = 71.37\text{ rpm}$), selecting a $7.5\text{ kW}$ ABB motor ($1430\text{ rpm}$) with total ratio error $\Delta u = 1.40\% \le 5\%$.</li>
-              <li><strong>Gear & Fatigue Shaft Verification:</strong> Sized steel spur gears ($245/230\text{ HB}$, $[\sigma_{H1}] = 509.09\text{ MPa}$), output torque $T_2 = 797{,}018\text{ N}\cdot\text{mm}$, and verified shaft fatigue safety factors ($s_{\min} = 4.23 \ge [s]$) with ISO fits ($\varnothing 38\text{H7/k6}$, $\varnothing 60\text{H7/k6}$).</li>
-              <li><strong>Mass-Production Machining & Jig Design:</strong> Engineered the 7-operation process routing for a GX15-32 Axle Support ($N = 113{,}000\text{ pcs/yr}$), calculating machining allowances ($1604\,\mu\text{m} \rightarrow 81.51\,\mu\text{m}$), clamping force ($W_{ct} = 112\text{ N}$), and jig tolerance ($[\varepsilon_{ct}] = 20\,\mu\text{m}$).</li>
+              <li><strong>Drivetrain & Gearbox Sizing:</strong> Calculated power transmission for a 14,800 kg/h mixing drum (P<sub>lv</sub> = 5.73 kW, n<sub>lv</sub> = 71.37 rpm), selecting a 7.5 kW ABB motor (1430 rpm) with total ratio error Δu = 1.40% ≤ 5%.</li>
+              <li><strong>Gear & Fatigue Shaft Verification:</strong> Sized steel spur gears (245/230 HB, [σ<sub>H1</sub>] = 509.09 MPa), output torque T<sub>2</sub> = 797,018 N·mm, and verified shaft fatigue safety factors (s<sub>min</sub> = 4.23 ≥ [s]) with ISO fits (Ø38H7/k6, Ø60H7/k6).</li>
+              <li><strong>Mass-Production Machining & Jig Design:</strong> Engineered the 7-operation process routing for a GX15-32 Axle Support (N = 113,000 pcs/yr), calculating machining allowances (1604 μm → 81.51 μm), clamping force (W<sub>ct</sub> = 112 N), and jig tolerance ([ε<sub>ct</sub>] = 20 μm).</li>
             </ul>
 
             <div class="calc-panel">
               <div class="calc-title">Analytical Design & Manufacturing Calculations</div>
               <div class="calc-grid">
                 <div class="calc-item">Drive Power & Motor: <span>5.73 kW • ABB 7.5 kW</span></div>
-                <div class="calc-item">Output Torque (T2): <span>797,018 N·mm @ 71.5 rpm</span></div>
-                <div class="calc-item">Shaft Fatigue Safety: <span>s_min = 4.23 ≥ [s]</span></div>
+                <div class="calc-item">Output Torque (T<sub>2</sub>): <span>797,018 N·mm @ 71.5 rpm</span></div>
+                <div class="calc-item">Shaft Fatigue Safety: <span>s<sub>min</sub> = 4.23 ≥ [s]</span></div>
                 <div class="calc-item">Annual Batch Volume: <span>113,000 pcs/yr (GX15-32)</span></div>
-                <div class="calc-item">Jig Clamping Force: <span>W_ct = 112 N (K = 4.8)</span></div>
-                <div class="calc-item">Allowable Jig Error: <span>[ε_ct] = 20 μm (65±0.19)</span></div>
+                <div class="calc-item">Jig Clamping Force: <span>W<sub>ct</sub> = 112 N (K = 4.8)</span></div>
+                <div class="calc-item">Allowable Jig Error: <span>[ε<sub>ct</sub>] = 20 μm (65±0.19)</span></div>
               </div>
             </div>
           </div>
@@ -892,11 +953,81 @@
       </article>
     </section>
 
+    <!-- RESEARCH & PEER-REVIEWED PUBLICATIONS -->
+    <section id="publications">
+      <div class="section-head">
+        <div>
+          <div class="section-label">Scientific Research & Additive Manufacturing</div>
+          <h2>Peer-Reviewed Publications</h2>
+        </div>
+      </div>
+
+      <div class="pub-grid">
+        <!-- PAPER 1 -->
+        <div class="pub-card">
+          <div>
+            <span class="badge-pub">Journal Article • Sensors and Materials (2024)</span>
+            <div class="pub-title">Effects of Printing Angle on Mechanical Characteristics of Resin Castable Wax V1</div>
+            <div class="pub-venue">Sensors and Materials, Vol. 36, No. 1 (2024), pp. 127–133 • MYU Tokyo • DOI: 10.18494/SAM4536</div>
+            <div class="pub-authors">
+              Authors: P. T. H. Nga, T. M. Truong, T. K. Tuyen, <strong>Pham Thanh Tam</strong>, D. T. L. Mai, et al.
+            </div>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">
+              Evaluated the anisotropy of Formlabs Form 3 SLA 3D-printed Resin Castable Wax V1 across 0°, 45°, and 90° build orientations using standardized <strong>ASTM D638 Type IV</strong> tensile and <strong>ASTM D695</strong> compressive tests on a 10 kN Shimadzu Universal Testing Machine. Established 90° build orientation as optimal for high-load investment casting cores and sensor scaffolds.
+            </p>
+          </div>
+          <div class="pub-metrics">
+            <div>
+              <div class="pub-m-val">23.13 MPa</div>
+              <div class="pub-m-lbl">Max UTS at 90° (+21.5% vs 0°)</div>
+            </div>
+            <div>
+              <div class="pub-m-val">124.97 MPa</div>
+              <div class="pub-m-lbl">Max UCS at 90° (+27.7% vs 0°)</div>
+            </div>
+            <div>
+              <div class="pub-m-val">ASTM D638/695</div>
+              <div class="pub-m-lbl">10 kN Shimadzu UTM Testing</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAPER 2 -->
+        <div class="pub-card">
+          <div>
+            <span class="badge-pub">Conference Proceedings • IOS Press (2023)</span>
+            <div class="pub-title">Impact Strength of Wax Material Using SLA Method</div>
+            <div class="pub-venue">Advances in Machinery, Materials Science and Engineering Application IX (MMSE 2023), pp. 342–347 • DOI: 10.3233/ATDE230478</div>
+            <div class="pub-authors">
+              Authors: T. M. Truong, T. K. Tuyen, <strong>Pham Thanh Tam</strong>, D. T. L. Mai, P. T. H. Nga, N. N. P. Long
+            </div>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">
+              Investigated V-notched Izod impact resistance (<strong>ASTM D256</strong>) on a Tinius Olsen IT 503 pendulum impact tester (0.5 J hammer) and analyzed fracture surface microstructure at 50×–2000× magnification using a <strong>Hitachi TM4000Plus</strong> microscope across 0°, 45°, and 90° SLA print angles.
+            </p>
+          </div>
+          <div class="pub-metrics">
+            <div>
+              <div class="pub-m-val">1.159 kJ/m²</div>
+              <div class="pub-m-lbl">Peak Izod Impact at 90° (+18.6%)</div>
+            </div>
+            <div>
+              <div class="pub-m-val">50×–2000×</div>
+              <div class="pub-m-lbl">Hitachi TM4000Plus Microstructure</div>
+            </div>
+            <div>
+              <div class="pub-m-val">ASTM D256</div>
+              <div class="pub-m-lbl">Notched Pendulum Impact Test</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- SKILLS & EDUCATION -->
     <section id="skills">
       <div class="section-head">
         <div>
-          <div class="section-label">Qualifications</div>
+          <div class="section-label">Qualifications & Academic Honors</div>
           <h2>Technical Skills & Education</h2>
         </div>
       </div>
@@ -913,7 +1044,7 @@
           </div>
           <div class="skill-group">
             <strong>Validation, Quality & Problem Solving</strong>
-            8D / 4-Blocks Root Cause Analysis (RCA), First Article Inspection (FAI – CMM/VMM), Six Sigma Cpk Analysis, Minitab, SLA 3D Printing, ASTM Material Testing
+            8D / 4-Blocks Root Cause Analysis (RCA), First Article Inspection (FAI – CMM/VMM), Six Sigma C<sub>pk</sub> Analysis, Minitab, SLA 3D Printing, ASTM Material Testing
           </div>
         </div>
 
@@ -925,11 +1056,11 @@
             GPA: <strong>3.28 / 4.0</strong> • Mechanics of Materials: <strong>4.0 / 4.0</strong> • Engineering Mechanics: <strong>3.5 / 4.0</strong>
           </div>
           <div class="skill-group">
-            <strong>Publications & Awards</strong>
-            • Published Author, <em>Sensors and Materials</em> (2024) – Experimental ASTM Material Characterization<br/>
+            <strong>Publications & Competitions</strong>
+            • Co-author, <em>Sensors and Materials</em> (Vol. 36, No. 1, 2024) & <em>IOS Press MMSE</em> (2023)<br/>
             • Consolation Prize, Euréka Scientific Research Award – Final Round (2023)<br/>
             • University Team, Southern Region Student Mechanics Olympiad (2021 – 2022)<br/>
-            • 2x Provincial Team, National Physics Competition (Lam Dong)
+            • 2× Provincial Team, National Physics Competition (Lam Dong)
           </div>
         </div>
       </div>
