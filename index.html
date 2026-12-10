@@ -6,7 +6,2223 @@
   <meta name="robots" content="noindex, nofollow" />
   <title>Pham Thanh Tam — Mechanical &amp; Product Design Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><!DOCTYPE html>
+<html lang="en"><!DOCTYPE html>
 <html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Pham Thanh Tam — Mechanical &amp; Product Design Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080a0e;
+      --panel: rgba(16, 20, 27, 0.94);
+      --panel-solid: #10141b;
+      --surface: #151a23;
+      --surface-2: #1d2430;
+      --glass: rgba(14, 18, 25, 0.88);
+      --glass-card: rgba(20, 25, 35, 0.92);
+      --border: rgba(255, 255, 255, 0.11);
+      --border-hover: rgba(255, 255, 255, 0.28);
+      --text: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --blue: #5899c4;
+      --blue-hover: #6cb0dc;
+      --orange: #f97316;
+      --green: #34d399;
+      --sidebar-w: 300px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      scroll-behavior: smooth;
+      font-size: 17px; /* Base bumped from 16px -> 17px for effortless readability */
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .display-font {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* =========================================================
+       MECHANICAL CAD / BLUEPRINT PRECISION BACKGROUND
+       ========================================================= */
+    .mech-bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(88, 153, 196, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 86% 78%, rgba(249, 115, 22, 0.08) 0%, transparent 48%),
+        linear-gradient(180deg, #07090d 0%, #0b0e14 50%, #080a0e 100%);
+    }
+    .mech-grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(88, 153, 196, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(88, 153, 196, 0.05) 1px, transparent 1px),
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+    }
+    .mech-svg-gear-tr {
+      position: absolute;
+      top: -90px;
+      right: -90px;
+      width: 540px;
+      height: 540px;
+      opacity: 0.14;
+      animation: slowSpin 140s linear infinite;
+    }
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* =========================================================
+       SPLIT WORKSPACE: LEFT SIDEBAR + MAIN CONTENT
+       ========================================================= */
+    .workspace-shell {
+      position: relative;
+      z-index: 2;
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* LEFT SIDEBAR */
+    .sidebar {
+      position: sticky;
+      top: 24px;
+      background: var(--panel);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+      max-height: calc(100vh - 48px);
+      overflow-y: auto;
+    }
+    .sb-profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+    }
+    .sb-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: #14181f;
+    }
+    .sb-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+    .sb-name { font-weight: 800; font-size: 1rem; color: #ffffff; line-height: 1.25; }
+    .sb-role {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--blue);
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+      flex-shrink: 0;
+    }
+    .sb-nav-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+      padding: 0 6px;
+      margin-bottom: -6px;
+    }
+    .sb-nav { display: flex; flex-direction: column; gap: 8px; }
+    .sb-nav-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .sb-nav-btn:hover {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      transform: translateX(3px);
+    }
+    .sb-nav-btn.active {
+      background: linear-gradient(90deg, rgba(88, 153, 196, 0.22) 0%, rgba(24, 30, 40, 0.96) 100%);
+      border-color: rgba(88, 153, 196, 0.6);
+      color: #ffffff;
+    }
+    .sb-nav-btn.active::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      bottom: 10px;
+      width: 4px;
+      border-radius: 0 4px 4px 0;
+      background: var(--orange);
+    }
+    .sb-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .sb-nav-btn.active .sb-num {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #080a0e;
+    }
+    .sb-btn-body { flex: 1; min-width: 0; }
+    .sb-btn-title { font-weight: 700; font-size: 0.94rem; line-height: 1.25; color: inherit; }
+    .sb-btn-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+    .sb-nav-btn.active .sb-btn-sub { color: #e2e8f0; }
+    .sb-arrow { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--text-muted); }
+    .sb-nav-btn.active .sb-arrow { color: var(--blue); }
+
+    .sb-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sb-cta-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: var(--blue);
+      color: #080a0e;
+      font-weight: 800;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .sb-cta-primary:hover { background: var(--blue-hover); transform: translateY(-1px); }
+    .sb-quick-links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .sb-mini-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 8px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      text-decoration: none;
+    }
+    .sb-mini-link:hover { color: #ffffff; border-color: var(--border-hover); }
+
+    @media (max-width: 1040px) {
+      .workspace-shell { grid-template-columns: 1fr; padding: 14px; }
+      .sidebar { position: sticky; top: 10px; z-index: 40; max-height: none; padding: 12px; gap: 10px; }
+      .sb-nav { flex-direction: row; overflow-x: auto; padding-bottom: 4px; }
+      .sb-nav-btn { min-width: 185px; padding: 10px 12px; }
+      .sb-nav-label, .sb-footer { display: none; }
+    }
+
+    /* =========================================================
+       MAIN CONTENT COLUMN & SECTION MODULES
+       ========================================================= */
+    .main-column {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      min-width: 0;
+    }
+    .section-module {
+      scroll-margin-top: 24px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 22px 46px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.3s ease;
+    }
+    .section-module.is-highlighted { border-color: rgba(88, 153, 196, 0.55); }
+    .module-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 15px 28px;
+      background: linear-gradient(90deg, rgba(88, 153, 196, 0.12) 0%, rgba(255, 255, 255, 0.02) 60%, rgba(249, 115, 22, 0.06) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .module-code {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.80rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--orange);
+    }
+    .module-code span.badge {
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(249, 115, 22, 0.16);
+      border: 1px solid rgba(249, 115, 22, 0.38);
+      color: #fb923c;
+    }
+    .module-meta-right {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .module-body { padding: 30px; }
+    @media (max-width: 640px) {
+      .module-banner { padding: 14px 18px; }
+      .module-body { padding: 20px; }
+    }
+
+    h2 {
+      font-size: 1.95rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+    .section-desc {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+      max-width: 720px;
+      margin-bottom: 24px;
+    }
+
+    /* =========================================================
+       MODULE 01: HERO STAGE (RETVIN-STYLE BOLD TYPOGRAPHY + PILL BADGES)
+       ========================================================= */
+    .hero-stage { position: relative; padding: 30px; overflow: hidden; }
+    .hero-bg-layer { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: #0b0d10; }
+    .hero-bg-slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transform: scale(1.0);
+      transition: opacity 1.3s ease-in-out, transform 8.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .hero-bg-slide.active { opacity: 0.38; transform: scale(1.12); }
+    .hero-bg-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        radial-gradient(circle at 65% 40%, rgba(11, 14, 20, 0.35) 0%, rgba(11, 14, 20, 0.88) 88%),
+        linear-gradient(180deg, rgba(11, 14, 20, 0.55) 0%, rgba(11, 14, 20, 0.82) 100%);
+    }
+    .hero-container {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 295px 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    @media (max-width: 900px) { .hero-container { grid-template-columns: 1fr; } }
+
+    .avatar-card {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: #14181f;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      min-height: 400px;
+    }
+    .avatar-card img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+    .avatar-badge {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(11, 13, 16, 0.82);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .avatar-badge-name { font-weight: 800; font-size: 0.95rem; color: #ffffff; }
+    .avatar-badge-role { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--orange); }
+
+    .hero-right { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    .glass-bio {
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px 28px;
+    }
+    .glass-bio h1 {
+      font-size: clamp(2.2rem, 3.6vw, 2.95rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 14px;
+      color: #ffffff;
+    }
+    /* High-contrast role + status pills directly under name (like reference video) */
+    .hero-role-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .role-pill-dark {
+      padding: 6px 13px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .role-pill-accent {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 9px;
+      background: rgba(249, 115, 22, 0.16);
+      border: 1px solid rgba(249, 115, 22, 0.42);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #fed7aa;
+    }
+    .hero-bio-text {
+      font-size: 1.03rem;
+      color: #e2e8f0;
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+
+    .edu-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .edu-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      background: #ffffff;
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .edu-icon img { width: 100%; height: 100%; object-fit: contain; }
+    .edu-title { font-weight: 700; font-size: 0.96rem; color: #ffffff; }
+    .edu-sub { font-size: 0.85rem; color: var(--text-secondary); }
+
+    .hero-cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .btn-primary-blue {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--blue);
+      color: #080a0e;
+      font-weight: 800;
+      font-size: 0.94rem;
+      padding: 11px 18px;
+      border-radius: 11px;
+      text-decoration: none;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .btn-primary-blue:hover { background: var(--blue-hover); transform: translateY(-2px); }
+    .btn-text-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #ffffff;
+      font-size: 0.94rem;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      transition: all 0.2s ease;
+    }
+    .btn-text-arrow:hover { border-color: var(--border-hover); background: rgba(255, 255, 255, 0.12); }
+
+    /* 3 Category Cards */
+    .cat-cards-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 720px) { .cat-cards-row { grid-template-columns: 1fr; } }
+    .cat-card {
+      position: relative;
+      background: var(--glass-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .cat-card:hover { transform: translateY(-2px); border-color: var(--border-hover); }
+    .cat-thumb {
+      width: 50px;
+      height: 50px;
+      border-radius: 9px;
+      overflow: hidden;
+      background: #0b0d10;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      flex-shrink: 0;
+    }
+    .cat-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .cat-title { font-weight: 700; font-size: 0.94rem; line-height: 1.25; color: #ffffff; padding-right: 14px; }
+    .cat-sub { font-size: 0.80rem; color: var(--text-secondary); margin-top: 2px; }
+    .diag-arrow { position: absolute; top: 10px; right: 11px; font-size: 0.88rem; color: var(--blue); }
+
+    .bg-controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .bg-caption-pill {
+      font-size: 0.80rem;
+      color: #e2e8f0;
+      background: rgba(15, 18, 23, 0.85);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+    .bg-dashes { display: flex; align-items: center; gap: 6px; }
+    .bg-dash {
+      width: 16px;
+      height: 4px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.3);
+      border: none;
+      cursor: pointer;
+    }
+    .bg-dash.active { width: 26px; background: var(--orange); }
+
+    /* Organization Quick-Jump Tiles */
+    .org-grid {
+      position: relative;
+      z-index: 2;
+      margin-top: 22px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 860px) { .org-grid { grid-template-columns: repeat(2, 1fr); } }
+    .org-tile {
+      position: relative;
+      background: rgba(20, 25, 34, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 12px;
+      text-align: center;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .org-tile:hover { transform: translateY(-3px); border-color: var(--border-hover); }
+    .org-logo-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .org-logo-wrap img { width: 100%; height: 100%; object-fit: contain; }
+    .org-tile-name { font-weight: 700; font-size: 0.94rem; color: #ffffff; }
+    .org-tile-role { font-size: 0.80rem; color: var(--text-secondary); }
+
+    /* =========================================================
+       NEW: "START WITH THESE" 3 HIGHLIGHT CARDS (FROM REFERENCE VIDEO)
+       ========================================================= */
+    .start-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    @media (max-width: 900px) { .start-grid { grid-template-columns: 1fr; } }
+    .start-card {
+      background: #0d1016;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+    .start-card:hover { transform: translateY(-3px); border-color: rgba(88, 153, 196, 0.45); }
+    .start-img {
+      width: 100%;
+      height: 205px;
+      background: #141922;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .start-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .start-img.contain img { object-fit: contain; background: #f8fafc; padding: 8px; }
+    .start-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .start-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .start-title { font-size: 1.18rem; font-weight: 800; color: #ffffff; line-height: 1.3; margin-bottom: 6px; }
+    .start-metric { font-size: 0.94rem; color: var(--text-secondary); }
+    .start-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--blue);
+      text-decoration: none;
+    }
+    .start-link:hover { color: var(--blue-hover); }
+
+    /* =========================================================
+       MODULE 02: HOW I DESIGN (WORKFLOW)
+       ========================================================= */
+    .process-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: #0a0d12;
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 22px;
+      gap: 6px;
+    }
+    .proc-tab {
+      padding: 9px 18px;
+      border: none;
+      background: transparent;
+      border-radius: 9px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .proc-tab.active {
+      background: var(--surface-2);
+      color: #ffffff;
+      border: 1px solid rgba(88, 153, 196, 0.45);
+    }
+    .steps-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+    @media (max-width: 1020px) { .steps-grid { grid-template-columns: 1fr; } }
+    .step-item {
+      padding: 18px;
+      border-radius: 14px;
+      background: #0d1016;
+      border: 1px solid var(--border);
+    }
+    .step-idx {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--orange);
+      margin-bottom: 6px;
+    }
+    .step-name { font-weight: 800; font-size: 1.02rem; color: #ffffff; margin-bottom: 8px; }
+    .step-text { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.55; }
+
+    /* =========================================================
+       MODULE 03: INTERACTIVE MASTER-DETAIL WORK INDEX (FROM VIDEO!)
+       + FULL EXPANDABLE WRITE-UPS BELOW
+       ========================================================= */
+    .master-detail-box {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 24px;
+      padding: 24px;
+      background: #0b0e14;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      margin-bottom: 28px;
+      align-items: center;
+    }
+    @media (max-width: 920px) { .master-detail-box { grid-template-columns: 1fr; } }
+    .md-group-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin: 12px 0 8px;
+    }
+    .md-group-label:first-child { margin-top: 0; }
+    .md-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 12px 16px;
+      margin-bottom: 6px;
+      border-radius: 11px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .md-row:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+    }
+    .md-row.active {
+      background: #f8fafc;
+      color: #080a0e;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    .md-row-title { font-weight: 800; font-size: 1.05rem; }
+    .md-row-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .md-row.active .md-row-tag { color: #334155; font-weight: 600; }
+
+    .md-preview-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .md-preview-img {
+      width: 100%;
+      height: 290px;
+      background: #080a0e;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .md-preview-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .md-preview-img.contain img { object-fit: contain; background: #f8fafc; padding: 12px; }
+    .md-preview-body { padding: 20px; }
+    .md-preview-desc { font-size: 0.98rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 14px; }
+    .md-preview-desc strong { color: #ffffff; }
+
+    /* Full Case Write-Up Cards */
+    .case-card {
+      background: #0d1016;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+      margin-bottom: 24px;
+    }
+    .case-card:last-child { margin-bottom: 0; }
+    .case-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .case-tag { font-family: 'JetBrains Mono', monospace; font-size: 0.80rem; color: var(--blue); margin-bottom: 4px; }
+    .case-title { font-size: 1.32rem; font-weight: 800; letter-spacing: -0.02em; color: #ffffff; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+    .pill.live {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--green);
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+    .case-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px; align-items: start; }
+    @media (max-width: 880px) { .case-grid { grid-template-columns: 1fr; } }
+    .case-points { list-style: none; }
+    .case-points li {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 14px;
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+    }
+    .case-points li::before { content: "—"; position: absolute; left: 0; color: var(--orange); font-weight: 700; }
+    .case-points strong { color: #ffffff; font-weight: 700; }
+
+    .spec-strip {
+      margin-top: 18px;
+      padding: 15px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px 16px;
+    }
+    @media (max-width: 540px) { .spec-strip { grid-template-columns: 1fr; } }
+    .spec-cell { font-size: 0.82rem; color: var(--text-muted); }
+    .spec-cell span {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      color: #ffffff;
+      display: block;
+      font-size: 0.88rem;
+      margin-top: 2px;
+    }
+
+    /* Galleries */
+    .gallery-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .gallery-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; grid-column: span 2; }
+    .img-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #181c23;
+      cursor: zoom-in;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .img-card:hover { transform: translateY(-2px); border-color: var(--border-hover); }
+    .img-card.span-2 { grid-column: span 2; }
+    .img-card img {
+      width: 100%;
+      height: 185px;
+      object-fit: contain;
+      padding: 8px;
+      display: block;
+      background: #f8fafc;
+    }
+    .img-card.photo img { object-fit: cover; padding: 0; background: #0b0d10; }
+    .img-card.tall img { height: 220px; object-fit: cover; padding: 0; }
+    .img-card.span-2 img { height: 235px; }
+    .img-cap {
+      padding: 8px 11px;
+      font-size: 0.80rem;
+      color: var(--text-secondary);
+      background: #13161b;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .img-cap span:last-child { font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; color: var(--blue); }
+
+    /* =========================================================
+       MODULE 04: EXPERIENCE TIMELINE
+       ========================================================= */
+    .exp-cards { display: flex; flex-direction: column; gap: 14px; }
+    .exp-row {
+      display: grid;
+      grid-template-columns: 48px 1.25fr 1.85fr auto;
+      gap: 18px;
+      align-items: start;
+      padding: 22px;
+      background: #0d1016;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+    @media (max-width: 860px) {
+      .exp-row { grid-template-columns: 44px 1fr; }
+      .exp-row-desc, .exp-row-date { grid-column: 2; }
+    }
+    .exp-row-org { font-weight: 800; font-size: 1.04rem; color: #ffffff; }
+    .exp-row-role { font-size: 0.92rem; color: var(--blue); margin-top: 3px; font-weight: 600; }
+    .exp-row-desc { font-size: 0.96rem; color: var(--text-secondary); line-height: 1.6; }
+    .exp-row-desc strong { color: #ffffff; }
+    .exp-mini-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+    .exp-mini-tags span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+    }
+    .exp-row-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    /* =========================================================
+       MODULE 05: PUBLICATIONS
+       ========================================================= */
+    .pub-list { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 860px) { .pub-list { grid-template-columns: 1fr; } }
+    .pub-box {
+      background: #0d1016;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .pub-venue { font-family: 'JetBrains Mono', monospace; font-size: 0.80rem; color: var(--orange); margin-bottom: 8px; }
+    .pub-box h3 { font-size: 1.12rem; font-weight: 800; color: #ffffff; line-height: 1.4; margin-bottom: 8px; }
+    .pub-meta { font-size: 0.86rem; color: var(--text-muted); margin-bottom: 12px; }
+    .pub-summary { font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 16px; }
+    .pub-kpi {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    /* =========================================================
+       MODULE 06: ABOUT, 3 BIG METRIC CARDS (FROM VIDEO!) & BOLD FOOTER
+       ========================================================= */
+    .about-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 26px; align-items: start; }
+    @media (max-width: 880px) { .about-grid { grid-template-columns: 1fr; } }
+    .about-text p { color: var(--text-secondary); font-size: 1.0rem; margin-bottom: 16px; }
+    .about-text strong { color: #ffffff; }
+
+    /* 3 Big Stat Boxes (inspired by Retvin's 5 / 3 / 6+ cards) */
+    .big-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 18px 0;
+    }
+    @media (max-width: 600px) { .big-stats-row { grid-template-columns: 1fr; } }
+    .big-stat-box {
+      background: #0d1016;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .big-stat-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .big-stat-desc { font-size: 0.84rem; color: var(--text-secondary); line-height: 1.45; }
+
+    .skill-block {
+      background: #0d1016;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 12px;
+    }
+    .skill-block h4 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.80rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-tags span {
+      font-size: 0.86rem;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: var(--surface);
+      color: #f1f5f9;
+      border: 1px solid var(--border);
+    }
+
+    /* Bold Get In Touch Cards + Giant White Name Banner (like Reference Video ending) */
+    .contact-cards-3 {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 780px) { .contact-cards-3 { grid-template-columns: 1fr; } }
+    .c-tile {
+      display: block;
+      padding: 20px 22px;
+      border-radius: 15px;
+      background: #0d1016;
+      border: 1px solid var(--border);
+      text-decoration: none;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .c-tile:hover { transform: translateY(-2px); border-color: var(--border-hover); }
+    .c-tile.blue-tile { background: var(--blue); border-color: var(--blue); }
+    .c-tile-label { font-size: 0.80rem; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; }
+    .c-tile.blue-tile .c-tile-label { color: #0f172a; }
+    .c-tile-val { font-size: 1.12rem; font-weight: 800; color: #ffffff; }
+    .c-tile.blue-tile .c-tile-val { color: #080a0e; }
+
+    .giant-footer-banner {
+      margin-top: 16px;
+      background: #f8fafc;
+      color: #080a0e;
+      border-radius: 18px;
+      padding: 26px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .giant-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(2.3rem, 5vw, 4.1rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: #080a0e;
+    }
+    .giant-meta {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    /* LIGHTBOX */
+    #lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 8, 12, 0.94);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    #lightbox img { max-width: 92vw; max-height: 82vh; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.15); }
+    #lightbox-cap { color: #f8fafc; font-size: 0.98rem; margin-top: 14px; text-align: center; }
+  </style>
+</head>
+<body>
+
+  <!-- PRECISION MECHANICAL CAD / BLUEPRINT BACKGROUND -->
+  <div class="mech-bg-canvas" aria-hidden="true">
+    <div class="mech-grid-overlay"></div>
+    <svg class="mech-svg-gear-tr" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="200" cy="200" r="175" stroke="#5899c4" stroke-width="1" stroke-dasharray="6 6"/>
+      <circle cx="200" cy="200" r="145" stroke="#5899c4" stroke-width="1.5"/>
+      <circle cx="200" cy="200" r="112" stroke="#5899c4" stroke-width="1" stroke-dasharray="12 4 2 4"/>
+      <circle cx="200" cy="200" r="78" stroke="#f97316" stroke-width="1.2"/>
+      <circle cx="200" cy="200" r="42" stroke="#5899c4" stroke-width="1.5"/>
+    </svg>
+  </div>
+
+  <div class="workspace-shell">
+
+    <!-- LEFT NAVIGATION SIDEBAR -->
+    <aside class="sidebar" aria-label="Portfolio Navigation">
+      <div class="sb-profile">
+        <div class="sb-avatar">
+          <img src="avatar.jpg" alt="Pham Thanh Tam" onerror="this.onerror=null;this.src='viettel-robot-bipedal.jpg';" />
+        </div>
+        <div>
+          <div class="sb-name">Pham Thanh Tam</div>
+          <div class="sb-role">
+            <span class="status-dot"></span>
+            Viettel Robotics (VIST)
+          </div>
+        </div>
+      </div>
+
+      <div class="sb-nav-label">Sections · Click to Jump</div>
+
+      <nav class="sb-nav" id="sb-nav">
+        <button class="sb-nav-btn active" data-target="overview" onclick="selectSection('overview')">
+          <span class="sb-num">01</span>
+          <div class="sb-btn-body">
+            <div class="sb-btn-title">Overview &amp; Highlights</div>
+            <div class="sb-btn-sub">VQR-02 &amp; Featured Work</div>
+          </div>
+          <span class="sb-arrow">→</span>
+        </button>
+
+        <button class="sb-nav-btn" data-target="process" onclick="selectSection('process')">
+          <span class="sb-num">02</span>
+          <div class="sb-btn-body">
+            <div class="sb-btn-title">How I Design</div>
+            <div class="sb-btn-sub">CAD → FEA → Field Testing</div>
+          </div>
+          <span class="sb-arrow">→</span>
+        </button>
+
+        <button class="sb-nav-btn" data-target="work" onclick="selectSection('work')">
+          <span class="sb-num">03</span>
+          <div class="sb-btn-body">
+            <div class="sb-btn-title">The Work (6 Projects)</div>
+            <div class="sb-btn-sub">Interactive Index &amp; Case Studies</div>
+          </div>
+          <span class="sb-arrow">→</span>
+        </button>
+
+        <button class="sb-nav-btn" data-target="experience" onclick="selectSection('experience')">
+          <span class="sb-num">04</span>
+          <div class="sb-btn-body">
+            <div class="sb-btn-title">Where I Have Worked</div>
+            <div class="sb-btn-sub">Viettel VIST, TTI &amp; HCMUTE</div>
+          </div>
+          <span class="sb-arrow">→</span>
+        </button>
+
+        <button class="sb-nav-btn" data-target="research" onclick="selectSection('research')">
+          <span class="sb-num">05</span>
+          <div class="sb-btn-body">
+            <div class="sb-btn-title">Publications</div>
+            <div class="sb-btn-sub">2 Peer-Reviewed Papers</div>
+          </div>
+          <span class="sb-arrow">→</span>
+        </button>
+
+        <button class="sb-nav-btn" data-target="about" onclick="selectSection('about')">
+          <span class="sb-num">06</span>
+          <div class="sb-btn-body">
+            <div class="sb-btn-title">About &amp; Contact</div>
+            <div class="sb-btn-sub">Toolkit, Stats &amp; Direct Contact</div>
+          </div>
+          <span class="sb-arrow">→</span>
+        </button>
+      </nav>
+
+      <div class="sb-footer">
+        <a href="mailto:pttphysics@gmail.com" class="sb-cta-primary">
+          <span>✉</span> Get in touch
+        </a>
+        <div class="sb-quick-links">
+          <a href="tel:+84775572302" class="sb-mini-link">☎ Call</a>
+          <a href="#research" onclick="selectSection('research'); return false;" class="sb-mini-link">DOI Papers</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT COLUMN -->
+    <main class="main-column" id="main-column">
+
+      <!-- =====================================================
+           SECTION 01: OVERVIEW & HERO + "START WITH THESE"
+           ===================================================== -->
+      <section id="overview" class="section-module is-highlighted">
+        <div class="module-banner">
+          <div class="module-code">
+            <span class="badge">SECTION 01 / 06</span>
+            <span>Overview &amp; Highlights</span>
+          </div>
+          <div class="module-meta-right">VIETTEL VIST · TTI / MILWAUKEE TOOL</div>
+        </div>
+
+        <div class="hero-stage">
+          <div class="hero-bg-layer">
+            <div class="hero-bg-slide active" style="background-image:url('viettel-robot-payload.jpg');" data-cap="In the background: Viettel VQR-02 Quadruped Robot with 15 kg EO/IR turret"></div>
+            <div class="hero-bg-slide" style="background-image:url('viettel-robot-terrain.jpg');" data-cap="In the background: IP67-rated VQR-02 off-road 40° slope mobility validation"></div>
+            <div class="hero-bg-slide" style="background-image:url('casting-prototype-full.png');" data-cap="In the background: 100-bar electro-hydraulic gravity casting machine prototype"></div>
+            <div class="hero-bg-slide" style="background-image:url('milwaukee-teardown.png');" data-cap="In the background: M18 FUEL™ SURGE™ hydraulic powertrain teardown"></div>
+            <div class="hero-bg-slide" style="background-image:url('wheel-fea-stress.png');" data-cap="In the background: Carbon/Epoxy composite wheel ANSYS Von-Mises FEA"></div>
+          </div>
+          <div class="hero-bg-overlay"></div>
+
+          <div class="hero-container">
+            <div class="avatar-card">
+              <img src="avatar.jpg" alt="Pham Thanh Tam" onerror="this.onerror=null;this.src='viettel-robot-bipedal.jpg';" />
+              <div class="avatar-badge">
+                <div>
+                  <div class="avatar-badge-name">Pham Thanh Tam</div>
+                  <div class="avatar-badge-role">Mechanical Design Eng.</div>
+                </div>
+                <span class="mono" style="font-size:0.76rem;color:#cbd5e1;">VIST</span>
+              </div>
+            </div>
+
+            <div class="hero-right">
+              <div class="glass-bio">
+                <h1>Pham Thanh Tam</h1>
+                <div class="hero-role-pills">
+                  <span class="role-pill-dark">Mechanical + Product Design</span>
+                  <span class="role-pill-accent"><span class="status-dot"></span>Now: Viettel Robotics (VIST)</span>
+                </div>
+                <p class="hero-bio-text">
+                  <strong style="color:#ffffff;">Mechanical Design Engineer</strong> building <strong style="color:#ffffff;">defense-grade robotics</strong> and production hardware—from <strong style="color:#ffffff;">CAD, GD&amp;T &amp; FEA</strong> to CNC fabrication and field testing. Currently engineering structural subsystems for the <strong style="color:#ffffff;">IP67 VQR-02 quadruped robot</strong> at <strong style="color:#ffffff;">Viettel (VIST)</strong> (<em>Vietnam Defence Expo 2026</em>), formerly at <strong style="color:#ffffff;">TTI / Milwaukee Tool</strong>.
+                </p>
+
+                <div class="edu-row">
+                  <div class="edu-icon">
+                    <img src="https://logo.clearbit.com/hcmute.edu.vn" alt="HCMUTE" onerror="this.onerror=null;this.src='https://www.google.com/s2/favicons?domain=hcmute.edu.vn&sz=128';" />
+                  </div>
+                  <div>
+                    <div class="edu-title">B.Eng. Machine Manufacturing Technology, HCMUTE</div>
+                    <div class="edu-sub">English-Taught Program · GPA 3.28 / 4.0</div>
+                  </div>
+                </div>
+
+                <div class="hero-cta-row">
+                  <a href="mailto:pttphysics@gmail.com" class="btn-primary-blue">
+                    <span>✉</span> Get in touch
+                  </a>
+                  <button type="button" onclick="selectSection('work')" class="btn-text-arrow" style="cursor:pointer;">
+                    See the work <span>→</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="cat-cards-row">
+                <a href="#case-viettel" onclick="jumpToCase('case-viettel'); return false;" class="cat-card">
+                  <span class="diag-arrow">↗</span>
+                  <div class="cat-thumb"><img src="viettel-robot-payload.jpg" alt="Industry & Robotics" /></div>
+                  <div>
+                    <div class="cat-title">Industry &amp; Robotics</div>
+                    <div class="cat-sub">2 projects · Viettel &amp; TTI</div>
+                  </div>
+                </a>
+
+                <a href="#case-casting" onclick="jumpToCase('case-casting'); return false;" class="cat-card">
+                  <span class="diag-arrow">↗</span>
+                  <div class="cat-thumb"><img src="casting-prototype-full.png" alt="Mechanical & Tooling" /></div>
+                  <div>
+                    <div class="cat-title">Mechanical &amp; Tooling</div>
+                    <div class="cat-sub">4 projects · Hydraulics &amp; CAE</div>
+                  </div>
+                </a>
+
+                <a href="#research" onclick="selectSection('research'); return false;" class="cat-card">
+                  <span class="diag-arrow">↗</span>
+                  <div class="cat-thumb"><img src="wheel-fea-stress.png" alt="Publications" /></div>
+                  <div>
+                    <div class="cat-title">Research &amp; Papers</div>
+                    <div class="cat-sub">2 DOI publications · SEM</div>
+                  </div>
+                </a>
+              </div>
+
+              <div class="bg-controls">
+                <div class="bg-caption-pill" id="bg-caption-pill">
+                  In the background: Viettel VQR-02 Quadruped Robot with 15 kg EO/IR turret
+                </div>
+                <div class="bg-dashes">
+                  <button class="bg-dash active" onclick="goToSlide(0)" aria-label="Slide 1"></button>
+                  <button class="bg-dash" onclick="goToSlide(1)" aria-label="Slide 2"></button>
+                  <button class="bg-dash" onclick="goToSlide(2)" aria-label="Slide 3"></button>
+                  <button class="bg-dash" onclick="goToSlide(3)" aria-label="Slide 4"></button>
+                  <button class="bg-dash" onclick="goToSlide(4)" aria-label="Slide 5"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Organization Strip -->
+          <div class="org-grid">
+            <a href="#case-viettel" onclick="jumpToCase('case-viettel'); return false;" class="org-tile">
+              <span class="diag-arrow">↗</span>
+              <div class="org-logo-wrap"><img src="https://logo.clearbit.com/viettel.com.vn" alt="Viettel" onerror="this.onerror=null;this.src='https://www.google.com/s2/favicons?domain=viettel.com.vn&sz=128';" /></div>
+              <div>
+                <div class="org-tile-name">Viettel (VIST)</div>
+                <div class="org-tile-role">Robotics Mech. Eng.</div>
+              </div>
+            </a>
+            <a href="#case-milwaukee" onclick="jumpToCase('case-milwaukee'); return false;" class="org-tile">
+              <span class="diag-arrow">↗</span>
+              <div class="org-logo-wrap"><img src="https://logo.clearbit.com/milwaukeetool.com" alt="Milwaukee Tool" onerror="this.onerror=null;this.src='https://www.google.com/s2/favicons?domain=milwaukeetool.com&sz=128';" /></div>
+              <div>
+                <div class="org-tile-name">Milwaukee Tool</div>
+                <div class="org-tile-role">Product Eng. Intern</div>
+              </div>
+            </a>
+            <a href="#case-milwaukee" onclick="jumpToCase('case-milwaukee'); return false;" class="org-tile">
+              <span class="diag-arrow">↗</span>
+              <div class="org-logo-wrap"><img src="https://logo.clearbit.com/ttigroup.com" alt="TTI Group" onerror="this.onerror=null;this.src='https://www.google.com/s2/favicons?domain=ttigroup.com&sz=128';" /></div>
+              <div>
+                <div class="org-tile-name">TTI Group</div>
+                <div class="org-tile-role">SHTP R&amp;D Center</div>
+              </div>
+            </a>
+            <a href="#case-casting" onclick="jumpToCase('case-casting'); return false;" class="org-tile">
+              <span class="diag-arrow">↗</span>
+              <div class="org-logo-wrap"><img src="https://logo.clearbit.com/hcmute.edu.vn" alt="HCMUTE" onerror="this.onerror=null;this.src='https://www.google.com/s2/favicons?domain=hcmute.edu.vn&sz=128';" /></div>
+              <div>
+                <div class="org-tile-name">HCMUTE</div>
+                <div class="org-tile-role">B.Eng. Mech. Mfg.</div>
+              </div>
+            </a>
+            <a href="#research" onclick="selectSection('research'); return false;" class="org-tile">
+              <span class="diag-arrow">↗</span>
+              <div class="org-logo-wrap"><img src="https://logo.clearbit.com/iospress.com" alt="IOS Press" onerror="this.onerror=null;this.src='https://www.google.com/s2/favicons?domain=iospress.com&sz=128';" /></div>
+              <div>
+                <div class="org-tile-name">IOS Press &amp; MYU</div>
+                <div class="org-tile-role">Published Co-Author</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- "START WITH THESE" — 3 SIGNATURE PROJECTS (INSPIRED BY REFERENCE VIDEO) -->
+        <div class="module-body" style="border-top: 1px solid var(--border); background: rgba(11, 14, 20, 0.55);">
+          <h2>Start with these</h2>
+          <p class="section-desc">Three flagship projects covering defense robotics, production tooling, and hydraulic machine design.</p>
+
+          <div class="start-grid">
+            <div class="start-card">
+              <div class="start-img"><img src="viettel-robot-payload.jpg" alt="VQR-02 Quadruped Robot" /></div>
+              <div class="start-body">
+                <div>
+                  <div class="start-kicker">Viettel VIST · Present</div>
+                  <div class="start-title">VQR-02 Quadruped Robot</div>
+                  <div class="start-metric">IP67 · 15 kg payload · Defence Expo 2026</div>
+                </div>
+                <a href="#case-viettel" onclick="jumpToCase('case-viettel'); return false;" class="start-link">Read the case study →</a>
+              </div>
+            </div>
+
+            <div class="start-card">
+              <div class="start-img contain"><img src="milwaukee-fixture-nx.png" alt="M18 SURGE Tooling & RCA" /></div>
+              <div class="start-body">
+                <div>
+                  <div class="start-kicker">TTI / Milwaukee Tool · Internship</div>
+                  <div class="start-title">M18 SURGE™ Tooling &amp; RCA</div>
+                  <div class="start-metric">NX Poka-Yoke fixture · 45° vs. 60° cam RCA</div>
+                </div>
+                <a href="#case-milwaukee" onclick="jumpToCase('case-milwaukee'); return false;" class="start-link">Read the case study →</a>
+              </div>
+            </div>
+
+            <div class="start-card">
+              <div class="start-img"><img src="casting-prototype-full.png" alt="Gravity Casting Machine" /></div>
+              <div class="start-body">
+                <div>
+                  <div class="start-kicker">HCMUTE Capstone · Prototype</div>
+                  <div class="start-title">Gravity Casting Machine</div>
+                  <div class="start-metric">100 bar hydraulics · 263.9 kg physical build</div>
+                </div>
+                <a href="#case-casting" onclick="jumpToCase('case-casting'); return false;" class="start-link">Read the case study →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SECTION 02: HOW I DESIGN
+           ===================================================== -->
+      <section id="process" class="section-module">
+        <div class="module-banner">
+          <div class="module-code">
+            <span class="badge">SECTION 02 / 06</span>
+            <span>Engineering Workflow</span>
+          </div>
+          <div class="module-meta-right">5-STAGE HARDWARE DEVELOPMENT</div>
+        </div>
+
+        <div class="module-body">
+          <h2>How I design</h2>
+
+          <div class="process-tabs">
+            <button class="proc-tab active" onclick="switchProcess('viettel', this)">VQR-02 Robot Structure</button>
+            <button class="proc-tab" onclick="switchProcess('casting', this)">Gravity Casting Mechanism</button>
+            <button class="proc-tab" onclick="switchProcess('surge', this)">M18 SURGE™ RCA &amp; Fixture</button>
+          </div>
+
+          <div id="proc-viettel" class="steps-grid">
+            <div class="step-item">
+              <div class="step-idx">01 · Mounts</div>
+              <div class="step-name">Defense-Grade CAD</div>
+              <div class="step-text">Modeled military-grade front/rear body mounts in SolidWorks/NX.</div>
+            </div>
+            <div class="step-item">
+              <div class="step-idx">02 · Drawings</div>
+              <div class="step-name">GD&amp;T &amp; Press-Fit</div>
+              <div class="step-text">Issued 2D CNC drawings with GD&amp;T and press-fit tolerances.</div>
+            </div>
+            <div class="step-item">
+              <div class="step-idx">03 · FEA</div>
+              <div class="step-name">Structural Check</div>
+              <div class="step-text">Verified stiffness and stress in ANSYS under impact and 15 kg loads.</div>
+            </div>
+            <div class="step-item">
+              <div class="step-idx">04 · BOM</div>
+              <div class="step-name">Machining Follow-Up</div>
+              <div class="step-text">Compiled BOMs, coordinated with vendors, and tracked CNC schedules.</div>
+            </div>
+            <div class="step-item">
+              <div class="step-idx">05 · Testing</div>
+              <div class="step-name">Assembly &amp; Trials</div>
+              <div class="step-text">Joined mechanical assembly and field trials through Defence Expo 2026.</div>
+            </div>
+          </div>
+
+          <div id="proc-casting" class="steps-grid" style="display:none;">
+            <div class="step-item">
+              <div class="step-idx">01 · Kinematics</div>
+              <div class="step-name">Stroke &amp; Pivot</div>
+              <div class="step-text">Sized mold stroke L<sub>0</sub> = 550 mm and pivot X<sub>1</sub> ≈ 498 mm for 90° tilt.</div>
+            </div>
+            <div class="step-item">
+              <div class="step-idx">02 · Hydraulics</div>
+              <div class="step-name">100 Bar Circuit</div>
+              <div class="step-text">Selected 15 L/min vane pump (3.0 kW), 3 D50 cylinders, and 24V relay control.</div>
+            </div>
+            <div class="step-item">
+              <div class="step-idx">03 · CAD</div>
+              <div class="step-name">263.9 kg Frame</div>
+              <div class="step-text">Modeled CT3 plates, guide shafts, and bronze bushings with ISO clearance fits.</div>
+            </div>
+            <div class="step-item">
+              <div class="step-idx">04 · FEA</div>
+              <div class="step-name">Stress Check</div>
+              <div class="step-text">Validated Core Plate peak stress (0.954 MPa) and deflection (0.0032 mm).</div>
+            </div>
+            <div class="step-item">
+              <div class="step-idx">05 · Build</div>
+              <div class="step-name">Prototype Test</div>
+              <div class="step-text">Fabricated CT3 weldments, plumbed hydraulics, and tested clamping cycles.</div>
+            </div>
+          </div>
+
+          <div id="proc-surge" class="steps-grid" style="display:none;">
+            <div class="step-item">
+              <div class="step-idx">01 · Teardown</div>
+              <div class="step-name">Chuck Analysis</div>
+              <div class="step-text">Disassembled Fluid-Drive unit and chuck on Model 2761-20 to isolate bit drop.</div>
+            </div>
+            <div class="step-item">
+              <div class="step-idx">02 · RCA / DoE</div>
+              <div class="step-name">4-Blocks Study</div>
+              <div class="step-text">Identified 45° Asia sleeve cam angle (vs. 60° UL spec) via spring-swap DoE.</div>
+            </div>
+            <div class="step-item">
+              <div class="step-idx">03 · Tooling</div>
+              <div class="step-name">NX Poka-Yoke</div>
+              <div class="step-text">Designed 3D-printed locating kitting trays for assembly Station C5A.</div>
+            </div>
+            <div class="step-item">
+              <div class="step-idx">04 · Quality</div>
+              <div class="step-name">FAI &amp; C<sub>pk</sub></div>
+              <div class="step-text">Reviewed CMM/VMM FAI reports and Minitab C<sub>pk</sub> capability boxplots.</div>
+            </div>
+            <div class="step-item">
+              <div class="step-idx">05 · PLM</div>
+              <div class="step-name">Build Releases</div>
+              <div class="step-text">Managed EB4/EB5/QB7 builds, LMS tests, and ECNs in Teamcenter PLM.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SECTION 03: THE WORK (INTERACTIVE INDEX + FULL WRITE-UPS)
+           ===================================================== -->
+      <section id="work" class="section-module">
+        <div class="module-banner">
+          <div class="module-code">
+            <span class="badge">SECTION 03 / 06</span>
+            <span>Selected Engineering Write-Ups</span>
+          </div>
+          <div class="module-meta-right">HOVER LIST TO PREVIEW · CLICK TO JUMP</div>
+        </div>
+
+        <div class="module-body">
+          <h2>The work</h2>
+
+          <!-- Interactive Master-Detail Quick Index (from Reference Video) -->
+          <div class="master-detail-box">
+            <div>
+              <div class="md-group-label">Industry &amp; Robotics</div>
+              <button type="button" class="md-row active"
+                onmouseenter="previewWork('viettel-robot-payload.jpg', false, '<strong>VQR-02 Quadruped Robot.</strong> Defense-grade front/rear mounts, GD&T CNC drawings, ANSYS FEA, and field trials at Vietnam Defence Expo 2026.', 'case-viettel', this)"
+                onclick="jumpToCase('case-viettel')">
+                <span class="md-row-title">VQR-02 Quadruped Robot</span>
+                <span class="md-row-tag">Viettel VIST · Present</span>
+              </button>
+
+              <button type="button" class="md-row"
+                onmouseenter="previewWork('milwaukee-fixture-nx.png', true, '<strong>M18 FUEL™ SURGE™ Driver.</strong> NX poka-yoke fixtures, 4-Blocks RCA/DoE on sleeve cam angle, and Minitab Cpk quality tracking.', 'case-milwaukee', this)"
+                onclick="jumpToCase('case-milwaukee')">
+                <span class="md-row-title">M18 SURGE™ Tooling &amp; RCA</span>
+                <span class="md-row-tag">TTI / Milwaukee Tool</span>
+              </button>
+
+              <div class="md-group-label">Mechanical, Tooling &amp; CAE</div>
+              <button type="button" class="md-row"
+                onmouseenter="previewWork('casting-prototype-full.png', false, '<strong>Gravity Casting Machine.</strong> 100-bar electro-hydraulic mold clamping & 90° tilting mechanism (263.9 kg physical prototype).', 'case-casting', this)"
+                onclick="jumpToCase('case-casting')">
+                <span class="md-row-title">Gravity Casting Machine</span>
+                <span class="md-row-tag">Capstone Prototype</span>
+              </button>
+
+              <button type="button" class="md-row"
+                onmouseenter="previewWork('wheel-fea-stress.png', true, '<strong>Composite Automotive Wheel FEA.</strong> Carbon/Epoxy laminate reduced peak stress by 31.5% and unsprung mass by 80.4%.', 'case-wheel', this)"
+                onclick="jumpToCase('case-wheel')">
+                <span class="md-row-title">Carbon/Epoxy Wheel FEA</span>
+                <span class="md-row-tag">ANSYS R18.1 CAE</span>
+              </button>
+
+              <button type="button" class="md-row"
+                onmouseenter="previewWork('mold-slider.png', true, '<strong>Injection Mold Tooling.</strong> 3D core/cavity mold with angled cam pins, lifters, and locking heel sliders.', 'case-mold', this)"
+                onclick="jumpToCase('case-mold')">
+                <span class="md-row-title">Injection Mold (Cam &amp; Slider)</span>
+                <span class="md-row-tag">Siemens NX / SW</span>
+              </button>
+
+              <button type="button" class="md-row"
+                onmouseenter="previewWork('gearbox-drawing.png', true, '<strong>Reduction Gearbox &amp; Jig Design.</strong> 7.5 kW spur gear drive (797 N·m) and 7-step machining route for 113,000 pcs/yr.', 'case-gearbox', this)"
+                onclick="jumpToCase('case-gearbox')">
+                <span class="md-row-title">Reduction Gearbox &amp; Machining Jig</span>
+                <span class="md-row-tag">Machine Design</span>
+              </button>
+            </div>
+
+            <div class="md-preview-card">
+              <div class="md-preview-img" id="md-preview-img">
+                <img src="viettel-robot-payload.jpg" alt="Project Preview" id="md-img-el" />
+              </div>
+              <div class="md-preview-body">
+                <p class="md-preview-desc" id="md-desc-el">
+                  <strong>VQR-02 Quadruped Robot.</strong> Defense-grade front/rear mounts, GD&amp;T CNC drawings, ANSYS FEA, and field trials at Vietnam Defence Expo 2026.
+                </p>
+                <a href="#case-viettel" id="md-link-el" onclick="jumpToCase('case-viettel'); return false;" class="start-link">Jump to full write-up ↓</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- CASE 01: VIETTEL -->
+          <article id="case-viettel" class="case-card">
+            <div class="case-header">
+              <div>
+                <div class="case-tag">PRJ-01 · Viettel Strategic Technology Industrial Research Institute (VIST) · Present</div>
+                <div class="case-title">VQR-02 Wheeled-Legged Quadruped Robot — Structural Chassis, IP67 Enclosure &amp; Field Validation</div>
+              </div>
+              <div class="pill-row">
+                <span class="pill">SolidWorks / NX</span>
+                <span class="pill">ANSYS FEA</span>
+                <span class="pill">IP67 &amp; GD&amp;T</span>
+                <span class="pill live">Vietnam Defence Expo 2026</span>
+              </div>
+            </div>
+            <div class="case-grid">
+              <div>
+                <ul class="case-points">
+                  <li><strong>Defense-Grade Mounts &amp; CNC Drawings:</strong> Modeled front/rear body mounting sub-assemblies (SolidWorks/NX) to <strong>military-grade standards</strong> with <strong>ASME Y14.5 GD&amp;T</strong> and <strong>press-fit tolerances</strong> (Units 002 &amp; 003).</li>
+                  <li><strong>Structural FEA:</strong> Verified part stiffness, safety factors, and press-fit/bolted joints in ANSYS FEA under terrain impacts, 60 cm drops, and 15 kg payloads.</li>
+                  <li><strong>BOM, Machining &amp; Testing:</strong> Built BOMs, expedited CNC fabrication with suppliers, and joined cross-team assembly and field trials (<strong>Vietnam Defence Expo 2026</strong>).</li>
+                </ul>
+                <div class="spec-strip">
+                  <div class="spec-cell">Mass &amp; Payload Capacity<span>32 kg Curb · 15 kg Modular Load</span></div>
+                  <div class="spec-cell">Mobility &amp; Obstacle Specs<span>18 km/h · 40° Slope · 60 cm Step</span></div>
+                  <div class="spec-cell">Environment &amp; Endurance<span>IP67 · -10°C to +55°C · 4h (2x Bat)</span></div>
+                  <div class="spec-cell">Sensors &amp; Prototypes<span>3 Cam + 2x 3D LiDAR · Units 002/003</span></div>
+                </div>
+              </div>
+
+              <div class="gallery-2">
+                <div class="img-card photo span-2" onclick="openLightbox('viettel-robot-payload.jpg', 'Viettel VQR-02 Wheeled-Legged Quadruped Robot integrated with 15 kg modular top EO/IR dual-sensor turret')">
+                  <img src="viettel-robot-payload.jpg" alt="Viettel VQR-02 Quadruped Robot" />
+                  <div class="img-cap"><span>VQR-02 chassis &amp; 15 kg EO/IR turret</span><span>Zoom</span></div>
+                </div>
+                <div class="img-card photo" onclick="openLightbox('viettel-robot-terrain.jpg', 'IP67-rated VQR-02 undergoing off-road 40° slope mobility validation')">
+                  <img src="viettel-robot-terrain.jpg" alt="Viettel VQR-02 Terrain Test" />
+                  <div class="img-cap"><span>40° slope &amp; off-road terrain test</span><span>Zoom</span></div>
+                </div>
+                <div class="img-card photo" onclick="openLightbox('viettel-robot-bipedal.jpg', 'VQR-02 Unit 003 upright 2-wheel balance')">
+                  <img src="viettel-robot-bipedal.jpg" alt="Viettel VQR-02 Upright Stance" />
+                  <div class="img-cap"><span>Unit 003 upright 2-wheel balance</span><span>Zoom</span></div>
+                </div>
+                <div class="gallery-3">
+                  <div class="img-card tall" onclick="openLightbox('viettel-vqr02-expo.jpg', 'VQR-02 Unit 003 live obstacle course at Vietnam Defence Expo 2026')">
+                    <img src="viettel-vqr02-expo.jpg" alt="VQR-02 Expo 2026" />
+                    <div class="img-cap"><span>Expo 2026 demo</span><span>Zoom</span></div>
+                  </div>
+                  <div class="img-card tall" onclick="openLightbox('viettel-vqr02-underbody.jpg', 'Reinforced structural grid underbody chassis & joint packaging')">
+                    <img src="viettel-vqr02-underbody.jpg" alt="VQR-02 Underbody" />
+                    <div class="img-cap"><span>Grid underbody</span><span>Zoom</span></div>
+                  </div>
+                  <div class="img-card tall" onclick="openLightbox('viettel-vqr02-telemetry.jpg', 'Real-time 3D digital twin & dual optical/IR thermal camera validation')">
+                    <img src="viettel-vqr02-telemetry.jpg" alt="VQR-02 Telemetry" />
+                    <div class="img-cap"><span>3D twin &amp; EO/IR</span><span>Zoom</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CASE 02: MILWAUKEE TOOL -->
+          <article id="case-milwaukee" class="case-card">
+            <div class="case-header">
+              <div>
+                <div class="case-tag">PRJ-02 · Techtronic Tools Vietnam (TTI / Milwaukee Tool) · Product Eng. Intern · 2024 – 2025</div>
+                <div class="case-title">M18 FUEL™ SURGE™ Hydraulic Driver Tooling, RCA &amp; Quality Control</div>
+              </div>
+              <div class="pill-row">
+                <span class="pill">Siemens NX</span>
+                <span class="pill">Teamcenter PLM</span>
+                <span class="pill">4-Blocks RCA / DoE</span>
+                <span class="pill">Minitab C<sub>pk</sub></span>
+              </div>
+            </div>
+            <div class="case-grid">
+              <div>
+                <ul class="case-points">
+                  <li><strong>Poka-Yoke Fixtures (Siemens NX):</strong> Designed 3D-printed locating kitting trays for Station C5A to prevent missing-part errors with minimal filament usage.</li>
+                  <li><strong>4-Blocks RCA &amp; DoE:</strong> Ran spring-swap DoE on Model 2761-20 and isolated the 45° Asia sleeve cam angle (vs. 60° UL spec) as the bit-drop root cause.</li>
+                  <li><strong>FAI &amp; Process Capability (C<sub>pk</sub>):</strong> Verified CMM/VMM FAI reports and tracked Minitab C<sub>pk</sub> batch capability across EB4, EB5, and QB7 builds.</li>
+                </ul>
+                <div class="spec-strip">
+                  <div class="spec-cell">Product Platform<span>M18 FUEL™ SURGE™ 2761-20</span></div>
+                  <div class="spec-cell">Root Cause Finding<span>45° vs. 60° Sleeve Cam Angle</span></div>
+                  <div class="spec-cell">Fixture Line Station<span>Station C5A Poka-Yoke Tray</span></div>
+                  <div class="spec-cell">PLM &amp; Build Tracking<span>Teamcenter · EB4 / EB5 / QB7</span></div>
+                </div>
+              </div>
+
+              <div class="gallery-2">
+                <div class="img-card" onclick="openLightbox('milwaukee-fixture-nx.png', '3D Poka-Yoke Assembly Fixtures designed in Siemens NX for Station C5A')">
+                  <img src="milwaukee-fixture-nx.png" alt="Siemens NX Fixtures" />
+                  <div class="img-cap"><span>Siemens NX Poka-Yoke fixtures</span><span>Zoom</span></div>
+                </div>
+                <div class="img-card" onclick="openLightbox('milwaukee-teardown.png', 'Mechanical teardown of M18 FUEL SURGE Fluid-Drive hydraulic powertrain')">
+                  <img src="milwaukee-teardown.png" alt="M18 SURGE Teardown" />
+                  <div class="img-cap"><span>M18 SURGE™ teardown analysis</span><span>Zoom</span></div>
+                </div>
+                <div class="img-card" onclick="openLightbox('milwaukee-rca.png', '4-Blocks Root Cause Analysis & DoE sleeve draft-angle verification')">
+                  <img src="milwaukee-rca.png" alt="4-Blocks RCA" />
+                  <div class="img-cap"><span>4-Blocks RCA &amp; DoE study</span><span>Zoom</span></div>
+                </div>
+                <div class="img-card" onclick="openLightbox('milwaukee-cpk.png', 'Minitab Boxplot & Cpk statistical process capability workflow')">
+                  <img src="milwaukee-cpk.png" alt="Minitab Cpk" />
+                  <div class="img-cap"><span>Minitab Boxplot &amp; C<sub>pk</sub> control</span><span>Zoom</span></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CASE 03: GRAVITY CASTING MACHINE -->
+          <article id="case-casting" class="case-card">
+            <div class="case-header">
+              <div>
+                <div class="case-tag">PRJ-03 · Graduation Capstone Thesis · HCMUTE · Aug 2025 – Feb 2026</div>
+                <div class="case-title">Gravity Casting Support Machine with Automatic Mold Mechanism</div>
+              </div>
+              <div class="pill-row">
+                <span class="pill">SolidWorks</span>
+                <span class="pill">ANSYS FEA</span>
+                <span class="pill">100 Bar Hydraulics</span>
+                <span class="pill">Physical Prototype</span>
+              </div>
+            </div>
+            <div class="case-grid">
+              <div>
+                <ul class="case-points">
+                  <li><strong>Kinematics &amp; Sizing:</strong> Calculated mold stroke (L<sub>0</sub> = 550 mm), CT3 plates, and cylinder pivot (X<sub>1</sub> ≈ 498 mm) for balanced 90° mold tilting.</li>
+                  <li><strong>FEA Validation:</strong> Confirmed Core Plate peak stress (0.954 MPa), deflection (0.0032 mm), and base weldment stress (16.63 MPa) under clamping loads.</li>
+                  <li><strong>Hydraulics &amp; Build:</strong> Sized a 15 L/min, 100 bar vane pump (3.0 kW) with 3 D50 cylinders and 24V relay control, then fabricated and tested the prototype.</li>
+                </ul>
+                <div class="spec-strip">
+                  <div class="spec-cell">Mold Stroke &amp; Pivot<span>L<sub>0</sub> = 550 mm · X<sub>1</sub> ≈ 498 mm</span></div>
+                  <div class="spec-cell">Hydraulic Power Pack<span>15 L/min @ 100 bar · 3.0 kW</span></div>
+                  <div class="spec-cell">Core Plate Peak Stress<span>0.954 MPa (0.0032 mm defl.)</span></div>
+                  <div class="spec-cell">Total Assembly Mass<span>~263.9 kg (CT3 Weldment)</span></div>
+                </div>
+              </div>
+
+              <div class="gallery-2">
+                <div class="img-card span-2" onclick="openLightbox('casting-drawing.png', 'Gravity Casting Support Machine: 2D assembly drawing & structural BOM')">
+                  <img src="casting-drawing.png" alt="Gravity Casting 2D Drawing" />
+                  <div class="img-cap"><span>2D assembly drawing &amp; BOM (263.9 kg)</span><span>Zoom</span></div>
+                </div>
+                <div class="img-card" onclick="openLightbox('casting-kinematics-calc.png', 'Kinematic calculation of cylinder mounting geometry X1 ≈ 498 mm')">
+                  <img src="casting-kinematics-calc.png" alt="Kinematics Calc" />
+                  <div class="img-cap"><span>Cylinder kinematics calc</span><span>Zoom</span></div>
+                </div>
+                <div class="img-card" onclick="openLightbox('casting-coreplate-fea.png', 'Core Plate FEA: Max Von-Mises stress 0.954 MPa, Max displacement 0.0032 mm')">
+                  <img src="casting-coreplate-fea.png" alt="Core Plate FEA" />
+                  <div class="img-cap"><span>Core plate FEA validation</span><span>Zoom</span></div>
+                </div>
+                <div class="img-card" onclick="openLightbox('casting-hydraulic-circuit.png', '3-cylinder hydraulic circuit & 24V electro-hydraulic control schematic')">
+                  <img src="casting-hydraulic-circuit.png" alt="Hydraulic Circuit" />
+                  <div class="img-cap"><span>Hydraulic &amp; 24V circuit</span><span>Zoom</span></div>
+                </div>
+                <div class="img-card photo" onclick="openLightbox('casting-prototype-full.png', 'Physical prototype with assembled hydraulic cylinders and machined mold plates')">
+                  <img src="casting-prototype-full.png" alt="Fabricated Prototype" />
+                  <div class="img-cap"><span>Assembled hydraulic prototype</span><span>Zoom</span></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CASE 04: COMPOSITE WHEEL FEA -->
+          <article id="case-wheel" class="case-card">
+            <div class="case-header">
+              <div>
+                <div class="case-tag">PRJ-04 · CAE Simulation Case Study · ANSYS R18.1 Static Structural</div>
+                <div class="case-title">Carbon/Epoxy Composite vs. Structural Steel Automotive Wheel FEA</div>
+              </div>
+              <div class="pill-row">
+                <span class="pill">ANSYS R18.1</span>
+                <span class="pill">Composite Laminate</span>
+                <span class="pill">-31.5% Stress</span>
+                <span class="pill">-80.4% Mass</span>
+              </div>
+            </div>
+            <div class="case-grid">
+              <div>
+                <ul class="case-points">
+                  <li><strong>Load Case:</strong> Simulated a Toyota Hiace wheel under 19,345.4 N radial load (1,970 kg vehicle), comparing Carbon/Epoxy laminate vs. Structural Steel.</li>
+                  <li><strong>Stress &amp; Stiffness Gain:</strong> Cut peak Von-Mises stress by 31.5% (110.55 → 75.342 MPa) and deformation by 15.5% (0.0854 → 0.0722 mm).</li>
+                  <li><strong>Mass Reduction:</strong> Achieved an 80.4% reduction in unsprung wheel mass.</li>
+                </ul>
+                <div class="spec-strip">
+                  <div class="spec-cell">Composite Max Stress<span>75.342 MPa (-31.5%)</span></div>
+                  <div class="spec-cell">Steel Baseline Stress<span>110.55 MPa</span></div>
+                  <div class="spec-cell">Composite Deformation<span>0.07215 mm (-15.5%)</span></div>
+                  <div class="spec-cell">Unsprung Weight Saving<span>80.4% Mass Reduction</span></div>
+                </div>
+              </div>
+
+              <div class="gallery-2">
+                <div class="img-card span-2" onclick="openLightbox('wheel-fea-stress.png', 'Von-Mises Stress: Laminated Carbon/Epoxy (75.342 MPa) vs. Structural Steel (110.55 MPa)')">
+                  <img src="wheel-fea-stress.png" alt="Wheel FEA Stress" />
+                  <div class="img-cap"><span>Von-Mises Stress: Composite vs. Steel</span><span>Zoom</span></div>
+                </div>
+                <div class="img-card span-2" onclick="openLightbox('wheel-fea-deform.png', 'Total Deformation: Laminated Carbon/Epoxy (0.07215 mm) vs. Structural Steel (0.085435 mm)')">
+                  <img src="wheel-fea-deform.png" alt="Wheel FEA Deformation" />
+                  <div class="img-cap"><span>Total Deformation: Composite vs. Steel</span><span>Zoom</span></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CASE 05: INJECTION MOLD -->
+          <article id="case-mold" class="case-card">
+            <div class="case-header">
+              <div>
+                <div class="case-tag">PRJ-05 · Plastic Tooling Design · Siemens NX / SolidWorks</div>
+                <div class="case-title">Injection Mold Design with Angled Cam &amp; Slider Mechanisms</div>
+              </div>
+              <div class="pill-row">
+                <span class="pill">Core &amp; Cavity</span>
+                <span class="pill">Cam &amp; Slider</span>
+                <span class="pill">Parting Line DFM</span>
+              </div>
+            </div>
+            <div class="case-grid">
+              <div>
+                <ul class="case-points">
+                  <li><strong>Mold Architecture:</strong> Modeled 3D core/cavity assemblies with optimized parting lines, gating, cooling channels, and ejector plates.</li>
+                  <li><strong>Side-Core Kinematics:</strong> Engineered angled cam pins, lifters, and locking heels for flash-free undercut release.</li>
+                </ul>
+              </div>
+              <div class="gallery-2">
+                <div class="img-card span-2" onclick="openLightbox('mold-3d.png', 'Full 3D injection mold assembly showing core, cavity, and ejection plate')">
+                  <img src="mold-3d.png" alt="3D Mold Assembly" />
+                  <div class="img-cap"><span>Full 3D injection mold assembly</span><span>Zoom</span></div>
+                </div>
+                <div class="img-card" onclick="openLightbox('mold-cam.png', 'Cam-actuated side-core release mechanism')">
+                  <img src="mold-cam.png" alt="Mold Cam" />
+                  <div class="img-cap"><span>Cam side-core mechanism</span><span>Zoom</span></div>
+                </div>
+                <div class="img-card" onclick="openLightbox('mold-slider.png', 'Slider guide, locking heel, and stroke assembly')">
+                  <img src="mold-slider.png" alt="Mold Slider" />
+                  <div class="img-cap"><span>Slider guide &amp; locking heel</span><span>Zoom</span></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CASE 06: GEARBOX & MANUFACTURING PROCESS -->
+          <article id="case-gearbox" class="case-card">
+            <div class="case-header">
+              <div>
+                <div class="case-tag">PRJ-06 · Machine Design &amp; Manufacturing Technology · AutoCAD / SolidWorks</div>
+                <div class="case-title">Single-Stage Reduction Gearbox &amp; Axle Support Machining Process</div>
+              </div>
+              <div class="pill-row">
+                <span class="pill">Gear &amp; Shaft Fatigue</span>
+                <span class="pill">ISO Fits &amp; GD&amp;T</span>
+                <span class="pill">Jig Clamping Force</span>
+              </div>
+            </div>
+            <div class="case-grid">
+              <div>
+                <ul class="case-points">
+                  <li><strong>Gearbox Design:</strong> Sized a 7.5 kW drive (T<sub>2</sub> = 797,018 N·mm @ 71.5 rpm, Δu = 1.40%) with 245/230 HB spur gears and shaft fatigue safety s<sub>min</sub> = 4.23.</li>
+                  <li><strong>Machining &amp; Jig Design:</strong> Planned a 7-step machining route for GX15-32 Axle Support (113,000 pcs/yr) with clamping force W<sub>ct</sub> = 112 N and jig error [ε<sub>ct</sub>] = 20 μm.</li>
+                </ul>
+                <div class="spec-strip">
+                  <div class="spec-cell">Output Torque &amp; Speed<span>797,018 N·mm @ 71.5 rpm</span></div>
+                  <div class="spec-cell">Shaft Fatigue Safety<span>s<sub>min</sub> = 4.23 (Ø38H7/k6)</span></div>
+                  <div class="spec-cell">Batch Production Volume<span>113,000 pcs/yr (GX15-32)</span></div>
+                  <div class="spec-cell">Jig Clamping &amp; Tolerance<span>W<sub>ct</sub> = 112 N · [ε<sub>ct</sub>] = 20 μm</span></div>
+                </div>
+              </div>
+              <div class="gallery-2">
+                <div class="img-card" onclick="openLightbox('gearbox-drawing.png', 'Single-stage reduction gearbox sectional assembly drawing & BOM')">
+                  <img src="gearbox-drawing.png" alt="Gearbox Drawing" />
+                  <div class="img-cap"><span>Gearbox assembly &amp; BOM</span><span>Zoom</span></div>
+                </div>
+                <div class="img-card" onclick="openLightbox('mfg-drawing.png', 'Axle Support GX15-32 manufacturing drawing with GD&T datum frame')">
+                  <img src="mfg-drawing.png" alt="Axle Support Drawing" />
+                  <div class="img-cap"><span>Axle Support GD&amp;T drawing</span><span>Zoom</span></div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SECTION 04: WHERE I HAVE WORKED
+           ===================================================== -->
+      <section id="experience" class="section-module">
+        <div class="module-banner">
+          <div class="module-code">
+            <span class="badge">SECTION 04 / 06</span>
+            <span>Career Timeline</span>
+          </div>
+          <div class="module-meta-right">INDUSTRY R&amp;D &amp; LAB RESEARCH</div>
+        </div>
+
+        <div class="module-body">
+          <h2>Where I have worked</h2>
+
+          <div class="exp-cards">
+            <div class="exp-row">
+              <div class="org-logo-wrap" style="width:44px;height:44px;">
+                <img src="https://logo.clearbit.com/viettel.com.vn" alt="Viettel" onerror="this.onerror=null;this.src='https://www.google.com/s2/favicons?domain=viettel.com.vn&sz=128';" />
+              </div>
+              <div>
+                <div class="exp-row-org">Viettel Strategic Technology Industrial Research Institute (VIST)</div>
+                <div class="exp-row-role">Mechanical Design Engineer – Robotics</div>
+              </div>
+              <div class="exp-row-desc">
+                Engineered <strong>defense-grade front/rear mounts</strong> and 2D CNC drawings (<strong>GD&amp;T, press-fit</strong>) for VQR-02; validated parts via <strong>ANSYS FEA</strong>, managed BOMs &amp; CNC vendors, and supported assembly and field trials (<strong>Defence Expo 2026</strong>).
+                <div class="exp-mini-tags">
+                  <span>SolidWorks / NX</span>
+                  <span>Defense-Grade Design</span>
+                  <span>GD&amp;T &amp; Press-Fit</span>
+                  <span>ANSYS FEA</span>
+                  <span>BOM &amp; Machining</span>
+                </div>
+              </div>
+              <div class="exp-row-date">Present</div>
+            </div>
+
+            <div class="exp-row">
+              <div class="org-logo-wrap" style="width:44px;height:44px;">
+                <img src="https://logo.clearbit.com/milwaukeetool.com" alt="Milwaukee Tool" onerror="this.onerror=null;this.src='https://www.google.com/s2/favicons?domain=milwaukeetool.com&sz=128';" />
+              </div>
+              <div>
+                <div class="exp-row-org">Techtronic Tools Vietnam (TTI / Milwaukee Tool)</div>
+                <div class="exp-row-role">Product Engineering / NPD Mechanical Intern</div>
+              </div>
+              <div class="exp-row-desc">
+                Supported cordless tool <strong>NPI</strong> via <strong>DFM/DFA</strong>, NX poka-yoke fixtures, CMM/VMM FAI, and 4-Blocks RCA/DoE.
+                <div class="exp-mini-tags">
+                  <span>Siemens NX &amp; PLM</span>
+                  <span>DFM / DFA &amp; Tooling</span>
+                  <span>RCA &amp; DoE Validation</span>
+                  <span>FAI &amp; C<sub>pk</sub> Quality</span>
+                </div>
+              </div>
+              <div class="exp-row-date">2024 – 2025</div>
+            </div>
+
+            <div class="exp-row">
+              <div class="org-logo-wrap" style="width:44px;height:44px;">
+                <img src="https://logo.clearbit.com/hcmute.edu.vn" alt="HCMUTE" onerror="this.onerror=null;this.src='https://www.google.com/s2/favicons?domain=hcmute.edu.vn&sz=128';" />
+              </div>
+              <div>
+                <div class="exp-row-org">HCMUTE Additive Manufacturing &amp; Materials Lab</div>
+                <div class="exp-row-role">Undergraduate Researcher · Co-Author (2 Papers)</div>
+              </div>
+              <div class="exp-row-desc">
+                Tested <strong>SLA Castable Wax V1</strong> build-angle anisotropy (tensile, compression, Izod, SEM)—publishing <strong>2 papers</strong> in <em>Sensors &amp; Materials</em> &amp; <em>IOS Press</em>.
+                <div class="exp-mini-tags">
+                  <span>ASTM D638 / D695 / D256</span>
+                  <span>SEM Fractography</span>
+                  <span>Formlabs Form 3</span>
+                </div>
+              </div>
+              <div class="exp-row-date">2022 – 2024</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SECTION 05: PEER-REVIEWED PUBLICATIONS
+           ===================================================== -->
+      <section id="research" class="section-module">
+        <div class="module-banner">
+          <div class="module-code">
+            <span class="badge">SECTION 05 / 06</span>
+            <span>Scientific Output &amp; Publications</span>
+          </div>
+          <div class="module-meta-right">2 INDEXED PAPERS · ASTM &amp; SEM</div>
+        </div>
+
+        <div class="module-body">
+          <h2>Peer-reviewed publications</h2>
+
+          <div class="pub-list">
+            <div class="pub-box">
+              <div>
+                <div class="pub-venue">Sensors and Materials · Vol. 36, No. 1 (2024) · MYU Tokyo</div>
+                <h3>Effects of Printing Angle on Mechanical Characteristics of Resin Castable Wax V1</h3>
+                <div class="pub-meta">P. T. H. Nga, T. M. Truong, T. K. Tuyen, <strong>Pham Thanh Tam</strong>, et al. · DOI: 10.18494/SAM4536</div>
+                <p class="pub-summary">
+                  Tested tensile (ASTM D638) and compressive (ASTM D695) anisotropy of Formlabs Form 3 SLA prints at 0°, 45°, and 90° on a 10 kN Shimadzu UTM.
+                </p>
+              </div>
+              <div class="pub-kpi">
+                <span>23.13 MPa UTS (+21.5%)</span>
+                <span>124.97 MPa UCS (+27.7%)</span>
+              </div>
+            </div>
+
+            <div class="pub-box">
+              <div>
+                <div class="pub-venue">IOS Press Proceedings · MMSE 2023 · pp. 342–347</div>
+                <h3>Impact Strength of Wax Material Using SLA Method</h3>
+                <div class="pub-meta">T. M. Truong, T. K. Tuyen, <strong>Pham Thanh Tam</strong>, et al. · DOI: 10.3233/ATDE230478</div>
+                <p class="pub-summary">
+                  Measured Izod impact toughness (ASTM D256) and analyzed fracture surfaces up to 2000× via Hitachi TM4000Plus SEM.
+                </p>
+              </div>
+              <div class="pub-kpi">
+                <span>1.159 kJ/m² Izod (+18.6%)</span>
+                <span>Hitachi TM4000Plus SEM</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SECTION 06: ABOUT, STATS & BOLD CONTACT FOOTER
+           ===================================================== -->
+      <section id="about" class="section-module">
+        <div class="module-banner">
+          <div class="module-code">
+            <span class="badge">SECTION 06 / 06</span>
+            <span>About, Toolkit &amp; Contact</span>
+          </div>
+          <div class="module-meta-right">CAD · CAE · DFM · QUALITY</div>
+        </div>
+
+        <div class="module-body">
+          <h2>About</h2>
+
+          <div class="about-grid">
+            <div class="about-text">
+              <p>
+                B.Eng. in Machine Manufacturing Technology (English-Taught Program) at HCMUTE · <strong>GPA 3.28 / 4.0</strong>.
+              </p>
+              <p>
+                From NPD tooling at <strong>Milwaukee Tool (TTI)</strong> and SLA materials research to defense-grade robotics at <strong>Viettel (VIST)</strong>, I focus on turning CAD, GD&amp;T, and FEA into field-proven hardware.
+              </p>
+
+              <!-- 3 Big Stat Boxes (inspired by Reference Video) -->
+              <div class="big-stats-row">
+                <div class="big-stat-box">
+                  <div class="big-stat-num">6+</div>
+                  <div class="big-stat-desc">End-to-end robotics, hydraulic, tooling &amp; CAE hardware builds</div>
+                </div>
+                <div class="big-stat-box">
+                  <div class="big-stat-num">2</div>
+                  <div class="big-stat-desc">Peer-reviewed international papers in SLA additive manufacturing</div>
+                </div>
+                <div class="big-stat-box">
+                  <div class="big-stat-num">IP67</div>
+                  <div class="big-stat-desc">Defense-grade quadruped robot subsystems validated at Defence Expo 2026</div>
+                </div>
+              </div>
+
+              <p>
+                <strong>Honors:</strong> Euréka Scientific Research Finalist Prize (2023), HCMUTE Mechanics Olympiad Team (2021–2022), 2× Provincial National Physics Team.
+              </p>
+            </div>
+
+            <div>
+              <div class="skill-block">
+                <h4>CAD, CAE &amp; PLM</h4>
+                <div class="skill-tags">
+                  <span>Siemens NX</span>
+                  <span>SolidWorks</span>
+                  <span>AutoCAD</span>
+                  <span>ANSYS FEA / CFD</span>
+                  <span>Siemens Teamcenter PLM</span>
+                </div>
+              </div>
+
+              <div class="skill-block">
+                <h4>Mechanical &amp; Tooling Engineering</h4>
+                <div class="skill-tags">
+                  <span>VQR-02 Quadruped Chassis</span>
+                  <span>IP67 Sealing &amp; Enclosures</span>
+                  <span>Modular Sensor Payloads</span>
+                  <span>GD&amp;T (ASME Y14.5)</span>
+                  <span>Injection Molds (Cam/Slider)</span>
+                  <span>Poka-Yoke Fixtures</span>
+                  <span>DFM / DFA</span>
+                  <span>Hydraulic Circuits</span>
+                </div>
+              </div>
+
+              <div class="skill-block" style="margin-bottom:0;">
+                <h4>Validation &amp; Quality</h4>
+                <div class="skill-tags">
+                  <span>8D / 4-Blocks RCA</span>
+                  <span>FAI (CMM / VMM)</span>
+                  <span>Minitab &amp; C<sub>pk</sub></span>
+                  <span>SLA 3D Printing</span>
+                  <span>ASTM Mechanical Testing</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Get in touch 3-tile row + Giant Name Banner (from Reference Video) -->
+          <div style="margin-top: 32px;">
+            <h2 style="margin-bottom: 14px;">Get in touch</h2>
+            <div class="contact-cards-3">
+              <a href="mailto:pttphysics@gmail.com" class="c-tile">
+                <div class="c-tile-label">Email</div>
+                <div class="c-tile-val">pttphysics@gmail.com</div>
+              </a>
+              <a href="tel:+84775572302" class="c-tile">
+                <div class="c-tile-label">Phone / Zalo</div>
+                <div class="c-tile-val">+84 77 557 2302 ↗</div>
+              </a>
+              <a href="mailto:pttphysics@gmail.com?subject=Resume%20Request%20-%20Pham%20Thanh%20Tam" class="c-tile blue-tile">
+                <div class="c-tile-label">Resume</div>
+                <div class="c-tile-val">Request Full PDF</div>
+              </a>
+            </div>
+
+            <div class="giant-footer-banner">
+              <div class="giant-name">Pham Thanh Tam</div>
+              <div class="giant-meta">© 2026 Pham Thanh Tam · Mechanical &amp; Product Design Engineer</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" onclick="this.style.display='none'">
+    <img id="lightbox-img" src="" alt="Enlarged view" />
+    <div id="lightbox-cap"></div>
+  </div>
+
+  <script>
+    // 1. Ken Burns Background Slideshow Controller
+    const slides = document.querySelectorAll('.hero-bg-slide');
+    const dashes = document.querySelectorAll('.bg-dash');
+    const captionPill = document.getElementById('bg-caption-pill');
+    let currentSlide = 0;
+    let slideTimer;
+
+    function goToSlide(index) {
+      slides[currentSlide].classList.remove('active');
+      dashes[currentSlide].classList.remove('active');
+      currentSlide = (index + slides.length) % slides.length;
+      slides[currentSlide].classList.add('active');
+      dashes[currentSlide].classList.add('active');
+      captionPill.textContent = slides[currentSlide].getAttribute('data-cap');
+      resetSlideTimer();
+    }
+
+    function resetSlideTimer() {
+      clearInterval(slideTimer);
+      slideTimer = setInterval(() => {
+        goToSlide(currentSlide + 1);
+      }, 6500);
+    }
+    resetSlideTimer();
+
+    // 2. Interactive Master-Detail Preview in "The Work"
+    function previewWork(imgSrc, isContain, descHtml, targetId, btnEl) {
+      document.querySelectorAll('.md-row').forEach(r => r.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+
+      const wrap = document.getElementById('md-preview-img');
+      const img = document.getElementById('md-img-el');
+      const desc = document.getElementById('md-desc-el');
+      const link = document.getElementById('md-link-el');
+
+      img.src = imgSrc;
+      wrap.classList.toggle('contain', !!isContain);
+      desc.innerHTML = descHtml;
+      link.setAttribute('href', '#' + targetId);
+      link.setAttribute('onclick', `jumpToCase('${targetId}'); return false;`);
+    }
+
+    // 3. Left Sidebar Navigation & ScrollSpy Controller
+    const sectionModules = document.querySelectorAll('.section-module');
+    const navButtons = document.querySelectorAll('.sb-nav-btn');
+
+    function setActiveNavUI(id) {
+      navButtons.forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-target') === id);
+      });
+      sectionModules.forEach(sec => {
+        sec.classList.toggle('is-highlighted', sec.id === id);
+      });
+    }
+
+    function selectSection(id) {
+      setActiveNavUI(id);
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function jumpToCase(caseId) {
+      setActiveNavUI('work');
+      const el = document.getElementById(caseId);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) setActiveNavUI(entry.target.id);
+      });
+    }, { rootMargin: '-18% 0px -65% 0px', threshold: 0 });
+    sectionModules.forEach(sec => observer.observe(sec));
+
+    // 4. Engineering Workflow Switcher
+    function switchProcess(key, btn) {
+      document.querySelectorAll('.proc-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('proc-casting').style.display = key === 'casting' ? 'grid' : 'none';
+      document.getElementById('proc-surge').style.display = key === 'surge' ? 'grid' : 'none';
+      document.getElementById('proc-viettel').style.display = key === 'viettel' ? 'grid' : 'none';
+    }
+
+    // 5. Lightbox Zoom
+    function openLightbox(src, caption) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-cap').textContent = caption || '';
+      document.getElementById('lightbox').style.display = 'flex';
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') document.getElementById('lightbox').style.display = 'none';
+    });
+  </script>
+</body>
+</html>
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" /><!DOCTYPE html>
