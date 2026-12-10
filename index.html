@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Pham Thanh Tam | Mechanical Product Engineer Portfolio</title>
+  <title>Pham Thanh Tam | Mechanical Product & R&D Engineer Portfolio</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -859,37 +859,49 @@
       <article class="project-card" data-category="fea">
         <div class="project-top">
           <div>
-            <div class="project-kicker">Project 03 • Finite Element Analysis (CAE)</div>
-            <div class="project-title">Structural Wheel FEA Stress & Deformation Validation</div>
-            <div class="project-meta">CAE Simulation Case Study • ANSYS Mechanical</div>
+            <div class="project-kicker">Project 03 • Composite Lightweighting & Finite Element Analysis</div>
+            <div class="project-title">Carbon/Epoxy Composite vs. Steel Automotive Wheel FEA</div>
+            <div class="project-meta">CAE Simulation Case Study • ANSYS R18.1 Static Structural</div>
           </div>
           <div class="tag-row">
-            <span class="tag">ANSYS Mechanical</span>
-            <span class="tag">Von-Mises Stress</span>
-            <span class="tag">Total Deformation</span>
-            <span class="tag">Mesh Convergence</span>
+            <span class="tag">ANSYS Static Structural</span>
+            <span class="tag">Carbon/Epoxy Composite</span>
+            <span class="tag">-31.5% Peak Stress</span>
+            <span class="tag">-80.4% Unsprung Mass</span>
           </div>
         </div>
         <div class="project-body">
           <div class="project-details">
             <ul>
-              <li><strong>Meshing & Boundary Conditions:</strong> Generated refined 3D finite element meshes with localized sizing at spoke-to-hub fillets and rim transitions under radial and cornering load cases.</li>
-              <li><strong>Von-Mises Stress Evaluation:</strong> Analyzed equivalent stress contours to pinpoint stress concentrations and verify peak stress remains safely below material yield strength.</li>
-              <li><strong>Stiffness & Deflection Verification:</strong> Quantified maximum total deformation to ensure structural rigidity and dimensional stability under peak operating loads.</li>
+              <li><strong>Load Case & Boundary Conditions:</strong> Modeled a Toyota Hiace automotive wheel under vehicle radial load (1,970 kg × 9.82 m/s² = 19,345.4 N total load) to benchmark laminated Carbon/Epoxy composite against Structural Steel.</li>
+              <li><strong>Von-Mises Stress Reduction (-31.5%):</strong> Peak equivalent stress dropped from 110.55 MPa (Structural Steel) to 75.342 MPa (Carbon/Epoxy), eliminating critical stress concentrations at spoke-to-rim junctions.</li>
+              <li><strong>Stiffness & Weight Optimization:</strong> Reduced maximum total deformation by 15.5% (0.0854 mm → 0.0722 mm) while cutting wheel unsprung mass by 80.4%.</li>
             </ul>
+
+            <div class="calc-panel">
+              <div class="calc-title">ANSYS R18.1 Comparative Simulation Metrics</div>
+              <div class="calc-grid">
+                <div class="calc-item">Composite Max Stress: <span>75.342 MPa (-31.5%)</span></div>
+                <div class="calc-item">Steel Baseline Stress: <span>110.55 MPa</span></div>
+                <div class="calc-item">Composite Max Deform: <span>0.07215 mm (-15.5%)</span></div>
+                <div class="calc-item">Steel Baseline Deform: <span>0.085435 mm</span></div>
+                <div class="calc-item">Unsprung Mass Saving: <span>80.4% Weight Reduction</span></div>
+                <div class="calc-item">Vehicle Load Input: <span>19,345.4 N (1,970 kg)</span></div>
+              </div>
+            </div>
           </div>
           <div class="media-grid">
-            <div class="media-box">
-              <img src="wheel-fea-stress.png" alt="Wheel FEA Von-Mises Stress" onclick="openLightbox(this.src, 'Equivalent Von-Mises stress distribution plot in ANSYS')" />
+            <div class="media-box wide">
+              <img src="wheel-fea-stress.png" alt="Wheel FEA Von-Mises Stress Comparison" onclick="openLightbox(this.src, 'Equivalent Von-Mises Stress: Carbon/Epoxy (75.342 MPa) vs. Structural Steel (110.55 MPa)')" />
               <div class="media-caption">
-                <span>Von-Mises stress contour</span>
+                <span>Von-Mises Stress: Carbon/Epoxy vs. Structural Steel</span>
                 <span class="zoom-hint">Zoom</span>
               </div>
             </div>
-            <div class="media-box">
-              <img src="wheel-fea-deform.png" alt="Wheel FEA Total Deformation" onclick="openLightbox(this.src, 'Total structural deformation distribution under radial load')" />
+            <div class="media-box wide">
+              <img src="wheel-fea-deform.png" alt="Wheel FEA Total Deformation Comparison" onclick="openLightbox(this.src, 'Total Deformation: Carbon/Epoxy (0.07215 mm) vs. Structural Steel (0.085435 mm)')" />
               <div class="media-caption">
-                <span>Total deformation plot</span>
+                <span>Total Deformation: Carbon/Epoxy vs. Structural Steel</span>
                 <span class="zoom-hint">Zoom</span>
               </div>
             </div>
@@ -1086,6 +1098,12 @@
       cap.textContent = caption || '';
       lb.style.display = 'flex';
     }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        document.getElementById('lightbox').style.display = 'none';
+      }
+    });
 
     function filterProjects(category, btn) {
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
