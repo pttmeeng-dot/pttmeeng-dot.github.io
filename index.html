@@ -54,25 +54,15 @@
     .cv span,.secondary span { margin-left: 5px; }
     .cv:hover { border-color: var(--blue); }
     .menu-button { display: none; }
-    .hero { display: grid; grid-template-columns: 1fr 1.08fr; gap: 4%; align-items: center; padding-block: clamp(42px,5vw,74px); }
     h1,h2,h3 { text-wrap: balance; }
     h1 { font-size: clamp(46px,5.22vw,69px); line-height: 1.03; letter-spacing: -.069em; font-weight: 750; }
     h1 span,.project h3 span,.paper h3 span,.contact a span { color: var(--blue); }
-    .intro p { font-size: clamp(17px,1.47vw,20px); line-height: 1.58; color: var(--soft); letter-spacing: -.018em; margin-top: 24px; max-width: 44ch; }
     strong { font-weight: 550; color: #f0f3f6; }
     .actions { gap: 28px; margin-top: 32px; }
     .actions a { font-size: 15px; font-weight: 650; letter-spacing: -.015em; padding-block: 13px; }
     .primary { color: #091321; background: var(--blue); padding-inline: 21px; border-radius: 9px; }
     .primary span { margin-left: 10px; font-size: 18px; line-height: 1; }
     .primary:hover { background: #b1daff; }
-    .showcase { position: relative; aspect-ratio: 1.44; border-radius: 20px; background: var(--surface); }
-    .slide,.slide img,.slide::after { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 20px; }
-    .slide img { object-fit: cover; }
-    .slide:nth-child(2) img { object-position: left center; }
-    .slide::after { content: ""; background: linear-gradient(transparent 60%,rgba(5,9,12,.85)); }
-    .caption { position: absolute; z-index: 1; bottom: 27px; left: 25px; right: 125px; color: white; font-size: 14px; font-weight: 550; line-height: 1.45; }
-    .caption span { color: #c0c6cd; margin-inline: 5px; }
-    .arrows { position: absolute; right: 18px; bottom: 17px; gap: 8px; z-index: 2; }
     .arrows button,#viewer button { width: 42px; height: 42px; border: 1px solid #ffffff65; border-radius: 50%; font-size: 20px; background: #11161b8f; color: #fff; }
     .arrows button:hover,#viewer button:hover { color: #111; background: #fff; }
     #work,.split,footer { border-top: 1px solid var(--line); }
@@ -150,10 +140,6 @@
       .wrap { width: 92%; }
       .bar { gap: 25px; }
       nav { gap: 20px; }
-      .hero { gap: 3%; grid-template-columns: 1fr 1fr; }
-      .showcase { aspect-ratio: 1.15; }
-      .caption { left: 16px; bottom: 18px; font-size: 13px; }
-      .intro p { font-size: 16px; margin-top: 18px; }
       .projects { grid-template-columns: repeat(2,minmax(0,1fr)); }
       .split,.contact { grid-template-columns: 1fr 2.1fr; }
     }
@@ -167,13 +153,9 @@
       nav.open { display: grid; gap: 0; }
       nav a { color: var(--text); font-size: 16px; }
       .cv { font-size: 13px; padding: 8px 11px; }
-      .hero,.case-intro,.split,.contact { grid-template-columns: 1fr; gap: 30px; }
-      .hero { padding-block: 40px; }
+      .case-intro,.split,.contact { grid-template-columns: 1fr; gap: 30px; }
       h1 { font-size: clamp(38px,9.6vw,68px); }
-      .intro p { max-width: 56ch; font-size: 17px; }
       .actions { margin-top: 24px; }
-      .showcase { aspect-ratio: 1.66; }
-      .caption { bottom: 22px; }
       .split,.contact { padding-block: 44px; }
       #work { padding-block: 34px 46px; }
       .case { padding-block: 24px 38px; }
@@ -181,13 +163,6 @@
     }
     @media(max-width: 620px) {
       .wrap { width: 90%; }
-      .hero { padding-block: 34px; gap: 27px; }
-      .intro p { font-size: 16px; }
-      .showcase { aspect-ratio: 1.42; }
-      .slide,.slide img,.slide::after,.showcase { border-radius: 14px; }
-      .arrows { right: 10px; bottom: 10px; gap: 5px; }
-      .caption { bottom: 20px; left: 13px; right: 105px; font-size: 12px; }
-      .caption span { margin: 0; }
       .actions { gap: 24px; }
       .actions a { font-size: 14px; }
       .projects { grid-template-columns: 1fr; gap: 32px; }
@@ -217,13 +192,112 @@
       .end { font-size: 11px; }
     }
 
+    :root { --ember:#ff8345; --bar:68px; }
+    .dot { color:var(--ember) }
+    .monogram { background:var(--ember); color:#111; border-radius:7px; font-size:17px; font-weight:800; padding:4px 8px; letter-spacing:-.08em }
+    .cv { color:#0b1117; background:var(--blue); border:0; font-weight:650 }
+    .stage { position:relative; isolation:isolate; touch-action:pan-y pinch-zoom }
+    #home { width:100%; max-width:none }
+    #home > section:not(.stage) { width:min(1190px,90%); margin:auto }
+    .stage-inner { margin:auto; width:min(1190px,90%); min-height:clamp(530px,72vh,745px); padding-block:55px; display:flex; align-items:center; justify-content:space-between; gap:24px }
+    .panorama,.scene,.panorama::after { position:absolute; inset:0; overflow:hidden; pointer-events:none }
+    .panorama { z-index:-1; background:#101820 }
+    .scene { opacity:0; transition:opacity 1.15s; }
+    .scene.active { opacity:1 }
+    .scene img { position:absolute; right:0; width:88%; height:100%; object-fit:cover; object-position:center; transform-origin:70% 50% }
+    .scene:first-child img,.scene:last-child img { width:69%; object-position: 40% 48% }
+    @media(min-width:761px) {
+      .scene img { mask-image:linear-gradient(90deg,transparent,#000 22%) }
+    }
+    .scene:nth-child(2) img { object-position: 43% center }
+    .panorama::after { content:""; background:linear-gradient(90deg,#080e15 0%,#0a1119eb 22%,#0a1119a6 37%,transparent 65%),linear-gradient(0deg,#0c0e10 0%,#0c0e1075 18%,transparent 40%) }
+    .profile { width:min(49%,580px); padding:clamp(24px,2.5vw,38px); border-radius:22px; background:linear-gradient(130deg,#171e27e8,#0c1018bd); border:1px solid #ffffff29; box-shadow:0 22px 70px #0003; backdrop-filter:blur(22px) }
+    .portrait-row { display:flex; align-items:center; gap:16px; margin-bottom:24px }
+    .portrait-row img { width:84px; height:84px; border-radius:15px; border:1px solid #ffffff40 }
+    .portrait-row strong,.eyeline { display:block }
+    .eyeline { font-size:13px; color:#bac5d0 }
+    .portrait-row strong { font-size:19px; letter-spacing:-.035em; font-weight:650 }
+    .profile h1 { display:table; font-size:clamp(36px,4.32vw,58px); line-height:1.1; padding:2px 10px 5px; background:#faf9f5; color:#0e1115; letter-spacing:-.062em; font-weight:800 }
+    .job { display:table; padding:4px 10px; font-size:clamp(16px,1.55vw,21px); color:#101113; background:var(--ember); margin-top:5px; font-weight:700; letter-spacing:-.03em }
+    .profile p { color:#e1e6ed; font-size:clamp(16px,1.35vw,19px); margin-top:21px; max-width:46ch; line-height:1.6 }
+    .profile .actions { margin-top:24px }
+    .film { align-self:flex-end; display:flex; flex-direction:column; align-items:flex-end; gap:10px }
+    .now { background:#090d13d9; border-radius:8px; font-size:14px; padding:8px 12px; font-weight:600; backdrop-filter:blur(13px) }
+    .now:hover { color:var(--blue) }
+    .strip { display:flex; gap:8px; align-items:center; padding:8px; background:#10151ad9; border:1px solid #ffffff30; border-radius:14px; backdrop-filter:blur(18px) }
+    .thumb { width:clamp(54px,5.45vw,82px); aspect-ratio:1.48; position:relative; border-radius:7px; overflow:hidden; opacity:.62 }
+    .thumb img { height:100%; object-fit:cover }
+    .thumb[aria-pressed=true],.thumb:hover { opacity:1 }
+    .thumb[aria-pressed=true] { outline:2px solid var(--ember); outline-offset:1px }
+    .thumb:focus-visible { outline:3px solid white; outline-offset:2px }
+    .thumb::after { content:""; position:absolute; inset:auto 0 0; height:4px; background:var(--ember); transform:scaleX(0); transform-origin:left }
+    .play { width:41px; height:42px; font-size:17px; font-weight:700 }
+    .cover { position:relative }
+    .cover .alternate { position:absolute; inset:0; opacity:0; transition:opacity .55s, transform .75s; }
+    .project:is(:hover,:focus-visible) .alternate { opacity:1 }
+    .project h3 span { transition:transform .3s,color .3s }
+    .project:hover h3 span { transform:translate(3px,-3px); color:var(--ember) }
+    .case h1::after { content:"."; color:var(--ember) }
+    .section-heading { margin-top:-10px }
+    @keyframes drift { from {transform:scale(1)} to {transform:scale(1.095)} }
+    @keyframes advance { to {transform:scaleX(1)} }
+    @keyframes rise { from {opacity:0; transform:translateY(20px)} to {opacity:1; transform:none} }
+    @keyframes uncover { from {clip-path:inset(0 100% 0 0)} to {clip-path:inset(0)} }
+    .stage.running .thumb[aria-pressed=true]::after { animation:advance 6.5s linear forwards }
+    @media(prefers-reduced-motion:no-preference) {
+      .scene img { transition:transform 1.4s ease-in-out }
+      .scene.active img { animation:drift 8s ease-out both paused }
+      .running .scene.active img { animation-play-state:running }
+      .scene.leaving img { animation:drift 8s ease-out both }
+      .profile { animation:rise .55s ease-out both }
+      .profile h1,.job { animation:uncover .67s .14s cubic-bezier(.2,.8,.22,1) both }
+      .job { animation-delay:.3s }
+      .film,.profile .actions { animation:rise .56s .32s ease-out both }
+      .reveal,.case:target .case-intro,dialog[open] { animation:rise .52s ease-out both }
+      .primary,.cv { transition:transform .25s,background .25s }
+      .primary:hover,.cv:hover { transform:translateY(-3px); background:#b4dcff }
+    }
+    @media(max-width:900px) {
+      .stage-inner { width:94%; gap:10px }
+      .profile { width:53%; padding:21px }
+      .profile h1 { font-size:4.6vw }
+      .thumb { width:49px }
+      .scene img { object-position:40% center }
+    }
+    @media(max-width:760px) {
+      :root { --bar:60px }
+      .stage-inner { display:flex; flex-direction:column-reverse; width:92%; min-height:0; gap:14px; padding:0 0 18px }
+      .panorama { height:clamp(260px,72vw,420px) }
+      .scene img,.scene:first-child img,.scene:last-child img { width:100%; object-position:center }
+      .panorama::after { background:linear-gradient(transparent 55%,#0c0e10 100%) }
+      .film { width:100%; height:clamp(260px,72vw,420px); align-items:center; justify-content:end; gap:5px }
+      .strip { padding:5px 8px; gap:8px }
+      .thumb { width:clamp(43px,13vw,68px) }
+      .now { font-size:12px; padding:5px 10px }
+      .profile { width:100%; padding:20px; border-radius:16px }
+      .portrait-row { margin-bottom:14px; gap:12px }
+      .portrait-row img { width:56px; height:56px; border-radius:10px }
+      .portrait-row strong { font-size:16px }
+      .profile h1 { font-size:clamp(26px,8.9vw,46px); padding:1px 7px 4px }
+      .job { font-size:clamp(14px,4vw,18px) }
+      .profile p { font-size:15px; margin-top:14px }
+      .profile .actions { margin-top:16px; gap:16px }
+      .actions .primary { padding-inline:14px }
+      .bar { gap:10px }
+      .brand { font-size:14px }
+      .monogram { font-size:14px; padding:4px 6px }
+      .play { height:36px; width:36px }
+    }
+    @media(max-width:360px) { .monogram {display:none} }
+    @media(prefers-reduced-motion:reduce) { .scene,.cover .alternate,.project h3 span {transition:none} .thumb::after {display:none} }
+
   </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header>
     <div class="wrap bar">
-      <a class="brand" href="#overview"><img src="avatar.jpg" width="1024" height="1024" alt="" class="" loading="eager" decoding="async"> Pham Thanh Tam</a>
+      <a class="brand" href="#overview"><b class="monogram">PT</b> Pham Thanh Tam</a>
       <nav id="menu" aria-label="Main navigation">
         <a href="#work">Projects</a>
         <a href="#experience">Experience</a>
@@ -237,40 +311,41 @@
 
   <main id="main">
     <div id="home" class="wrap">
-      <section class="hero" id="overview" aria-label="Introduction">
-        <div class="intro">
-          <h1>Mechanical<br>Design Engineer<span>.</span></h1>
-          <p>I’m Tam. I design and test mounts for <strong>Viettel’s four-legged robots</strong>. Before that, I worked on cordless power tools at <strong>Milwaukee Tool</strong>.</p>
-          <div class="actions">
-            <a class="primary" href="#work">View projects <span aria-hidden="true">↓</span></a>
-            <a class="secondary" href="mailto:pttphysics@gmail.com">Email me <span aria-hidden="true">↗</span></a>
+
+      <section class="stage" id="overview" aria-label="Featured projects" aria-roledescription="carousel">
+        <div class="panorama" aria-hidden="true"><div class="scene active"><img src="viettel-robot-terrain.jpg" width="1600" height="900" alt="" class="" loading="eager" decoding="async"></div>
+<div class="scene"><img src="milwaukee-teardown.png" width="1724" height="600" alt="" class="" loading="eager" decoding="async"></div>
+<div class="scene"><img src="casting-prototype-full.png" width="1011" height="764" alt="" class="" loading="eager" decoding="async"></div>
+<div class="scene"><img src="viettel-robot-payload.jpg" width="1600" height="900" alt="" class="" loading="eager" decoding="async"></div>
+</div>
+        <div class="stage-inner">
+          <div class="profile">
+            <div class="portrait-row">
+              <img src="avatar.jpg" width="1024" height="1024" alt="Pham Thanh Tam" class="" loading="eager" decoding="async">
+              <div><span class="eyeline">Currently at</span><strong>Viettel Robotics</strong></div>
+            </div>
+            <h1>Pham Thanh Tam</h1>
+            <div class="job">Mechanical Design Engineer</div>
+            <p>I design and test body mounts for Viettel’s four-legged robots. Before that, I worked on cordless power tools at Milwaukee Tool.</p>
+            <div class="actions">
+              <a class="primary" href="#work">View projects <span aria-hidden="true">↓</span></a>
+              <a class="secondary" href="mailto:pttphysics@gmail.com">Email me <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
-        </div>
-        <div class="showcase" role="region" aria-label="Featured projects" aria-roledescription="carousel">
-          <div aria-live="polite" aria-atomic="true">
-            <a class="slide" href="#case-viettel">
-              <img src="viettel-robot-terrain.jpg" width="1600" height="900" alt="VQR-02 robot during a mobility test" class="" loading="eager" decoding="async">
-              <span class="caption">VQR-02 <span> / </span> Field testing ↗</span>
-            </a>
-            <a class="slide" href="#case-milwaukee" hidden>
-              <img src="milwaukee-teardown.png" width="1724" height="600" alt="Cordless driver disassembled for inspection" class="" loading="lazy" decoding="async">
-              <span class="caption">M18 SURGE <span> / </span> Product testing ↗</span>
-            </a>
-            <a class="slide" href="#case-casting" hidden>
-              <img src="casting-prototype-full.png" width="1011" height="764" alt="Hydraulic components of the casting machine" class="" loading="lazy" decoding="async">
-              <span class="caption">Gravity casting machine <span> / </span> Prototype ↗</span>
-            </a>
-          </div>
-          <div class="arrows">
-            <button type="button" aria-label="Previous photo">←</button>
-            <button type="button" aria-label="Next photo">→</button>
+          <div class="film">
+            <a class="now" href="#case-viettel"><span>VQR-02 · Mobility test</span> ↗</a>
+            <div class="strip"><button class="thumb" aria-label="Show VQR-02 Mobility test" aria-pressed="true" data-key="viettel" data-caption="VQR-02 · Mobility test"><img src="viettel-robot-terrain.jpg" width="1600" height="900" alt="" class="" loading="eager" decoding="async"></button>
+<button class="thumb" aria-label="Show M18 SURGE Driver teardown" aria-pressed="false" data-key="milwaukee" data-caption="M18 SURGE · Driver teardown"><img src="milwaukee-teardown.png" width="1724" height="600" alt="" class="" loading="eager" decoding="async"></button>
+<button class="thumb" aria-label="Show Gravity casting Hydraulic prototype" aria-pressed="false" data-key="casting" data-caption="Gravity casting · Hydraulic prototype"><img src="casting-prototype-full.png" width="1011" height="764" alt="" class="" loading="eager" decoding="async"></button>
+<button class="thumb" aria-label="Show VQR-02 Field trials" aria-pressed="false" data-key="viettel" data-caption="VQR-02 · Field trials"><img src="viettel-robot-payload.jpg" width="1600" height="900" alt="" class="" loading="eager" decoding="async"></button>
+<button class="play" aria-label="Pause slideshow">Ⅱ</button></div>
           </div>
         </div>
       </section>
 
       <section id="work" aria-labelledby="project-heading">
         <div class="section-heading">
-          <h2 id="project-heading">Projects</h2>
+          <h2 id="project-heading">Projects<span class="dot">.</span></h2>
           <div class="filters" role="group" aria-label="Filter projects">
             <button type="button" data-filter="all" aria-pressed="true">All <span>6</span></button>
             <button type="button" data-filter="industry" aria-pressed="false">Industry <span>2</span></button>
@@ -280,7 +355,7 @@
         </div>
         <div class="projects">
           <a class="project" href="#case-viettel" data-group="industry">
-            <div class="cover viettel"><img src="viettel-robot-payload.jpg" width="1600" height="900" alt="" class="" loading="eager" decoding="async"></div>
+            <div class="cover viettel"><img src="viettel-robot-payload.jpg" width="1600" height="900" alt="" class="" loading="eager" decoding="async"><img src="viettel-robot-terrain.jpg" width="1600" height="900" alt="" class="alternate" loading="lazy" decoding="async"></div>
             <div class="card-meta">Viettel Robotics</div>
             <h3>VQR-02 robot mounts<span aria-hidden="true">↗</span></h3>
             <p>I designed the mounts that connect the robot’s body to its frame and helped test them on rough ground.</p>
@@ -292,25 +367,25 @@
             <p>I investigated why a driver bit could fall out and designed trays that make missing parts easier to spot.</p>
           </a>
           <a class="project" href="#case-casting" data-group="design">
-            <div class="cover casting"><img src="casting-prototype-full.png" width="1011" height="764" alt="" class="" loading="eager" decoding="async"></div>
+            <div class="cover casting"><img src="casting-prototype-full.png" width="1011" height="764" alt="" class="" loading="eager" decoding="async"><img src="casting-prototype.png" width="718" height="533" alt="" class="alternate" loading="lazy" decoding="async"></div>
             <div class="card-meta">University capstone</div>
             <h3>Gravity casting machine<span aria-hidden="true">↗</span></h3>
             <p>I helped build a hydraulic prototype that clamps a casting mold and tilts it through 90°.</p>
           </a>
           <a class="project" href="#case-wheel" data-group="design">
-            <div class="cover wheel"><img src="wheel-fea-stress.png" width="1260" height="498" alt="" class="" loading="lazy" decoding="async"></div>
+            <div class="cover wheel"><img src="wheel-fea-stress.png" width="1260" height="498" alt="" class="" loading="lazy" decoding="async"><img src="wheel-fea-deform.png" width="1220" height="498" alt="" class="alternate" loading="lazy" decoding="async"></div>
             <div class="card-meta">Structural simulation</div>
             <h3>Composite wheel study<span aria-hidden="true">↗</span></h3>
             <p>I compared two wheel designs under the same load. The composite model showed about 32% lower peak stress.</p>
           </a>
           <a class="project" href="#case-mold" data-group="design">
-            <div class="cover mold"><img src="mold-slider.png" width="982" height="624" alt="" class="" loading="lazy" decoding="async"></div>
+            <div class="cover mold"><img src="mold-slider.png" width="982" height="624" alt="" class="" loading="lazy" decoding="async"><img src="mold-3d.png" width="890" height="496" alt="" class="alternate" loading="lazy" decoding="async"></div>
             <div class="card-meta">Tooling design</div>
             <h3>Injection mold<span aria-hidden="true">↗</span></h3>
             <p>I designed a sliding mechanism that lets a plastic part release from the mold without catching.</p>
           </a>
           <a class="project" href="#case-gearbox" data-group="design">
-            <div class="cover gearbox"><img src="gearbox-drawing.png" width="7021" height="4967" alt="" class="" loading="lazy" decoding="async"></div>
+            <div class="cover gearbox"><img src="gearbox-drawing.png" width="7021" height="4967" alt="" class="" loading="lazy" decoding="async"><img src="mfg-drawing.png" width="2482" height="1755" alt="" class="alternate" loading="lazy" decoding="async"></div>
             <div class="card-meta">Machine design</div>
             <h3>Reduction gearbox<span aria-hidden="true">↗</span></h3>
             <p>I sized the gears and shafts for a 7.5 kW drive and planned how to machine an axle support.</p>
@@ -669,15 +744,66 @@
     });
     matchMedia('(max-width: 820px)').addEventListener('change', () => setMenu(false));
 
-    const slides = [...document.querySelectorAll('.slide')];
-    let current = 0;
-    function showSlide(offset) {
-      current = (current + offset + slides.length) % slides.length;
-      slides.forEach((slide, index) => { slide.hidden = index !== current; });
+    const stage = document.querySelector('.stage');
+    const scenes = [...document.querySelectorAll('.scene')];
+    const thumbs = [...document.querySelectorAll('.thumb')];
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const play = stage.querySelector('.play');
+    const now = stage.querySelector('.now');
+    let index = 0, timer, inView = true, paused = motion.matches;
+    function sync() {
+      clearTimeout(timer);
+      const running = !paused && inView && !document.hidden && !document.querySelector('.case:target');
+      stage.classList.toggle('running', running);
+      play.textContent = paused ? '▶' : 'Ⅱ';
+      play.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
+      if (running) timer = setTimeout(() => select(index + 1), 6500);
     }
-    document.querySelectorAll('.arrows button').forEach((button, index) => {
-      button.addEventListener('click', () => showSlide(index === 0 ? -1 : 1));
-    });
+    function select(i) {
+      if (i === index) return;
+      const previous = scenes[index];
+      previous.classList.add('leaving');
+      setTimeout(() => previous.classList.remove('leaving'),1250);
+      index = (i + scenes.length) % scenes.length;
+      scenes.forEach((slide,n) => {
+        slide.classList.toggle('active',n === index);
+        thumbs[n].setAttribute('aria-pressed',String(n === index));
+      });
+      const info = thumbs[index].dataset;
+      now.href = '#case-' + info.key;
+      now.querySelector('span').textContent = info.caption;
+      sync();
+    }
+    thumbs.forEach((btn,n) => btn.addEventListener('click', () => select(n)));
+    play.addEventListener('click', () => { paused = !paused; sync(); });
+    motion.addEventListener('change', () => { paused = motion.matches; sync(); });
+    now.addEventListener('focus', () => { paused = true; sync(); });
+    document.addEventListener('visibilitychange', sync);
+    window.addEventListener('hashchange', sync);
+    let start;
+    stage.addEventListener('touchstart', e => { start = e.touches[0]; }, {passive:true});
+    stage.addEventListener('touchend', e => {
+      if (!start) return;
+      const dx = e.changedTouches[0].clientX - start.clientX;
+      const dy = e.changedTouches[0].clientY - start.clientY;
+      if (Math.abs(dx) > Math.max(50,Math.abs(dy)*1.6)) select(index + (dx < 0 ? 1 : -1));
+      start = null;
+    }, {passive:true});
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting !== inView) { inView = entry.isIntersecting; sync(); }
+      }, {threshold:0.12}).observe(stage);
+      const reveal = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('reveal');
+          reveal.unobserve(entry.target);
+        });
+      });
+      document.querySelectorAll('.project,.entry,.paper,.gallery figure,.contact').forEach(el => reveal.observe(el));
+    }
+    sync();
+
 
     const filters = document.querySelectorAll('[data-filter]');
     const cards = [...document.querySelectorAll('.project')];
