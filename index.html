@@ -290,6 +290,17 @@
     }
     @media(max-width:360px) { .monogram {display:none} }
     @media(prefers-reduced-motion:reduce) { .scene,.cover .alternate,.project h3 span {transition:none} .thumb::after {display:none} }
+    .tray svg {width:100%;background:#142333;border-radius:16px;padding:3%}
+    @media(prefers-reduced-motion:no-preference) { .pulse {animation:mark 1.8s ease-in-out infinite alternate} }
+    @keyframes mark {to {opacity:.35}}
+    .cover:is(.axle,.gearbox,.mold,.wheel) img {object-fit:contain;background:#fff}
+    @media(min-width:1021px){
+      .projects {grid-template-columns:repeat(6,minmax(0,1fr))}
+      .project {grid-column:span 2}
+      .project:is(:nth-child(-n+2),:nth-last-child(-n+2)) {grid-column:span 3}
+      .project:nth-last-child(-n+2) .cover {aspect-ratio:2}
+      .cover:is(.axle,.gearbox) img {object-fit:cover;object-position:50% 76%}
+    }
 
   </style>
 </head>
@@ -326,7 +337,7 @@
             </div>
             <h1>Pham Thanh Tam</h1>
             <div class="job">Mechanical Design Engineer</div>
-            <p>I design and test body mounts for Viettel’s four-legged robots. Before that, I worked on cordless power tools at Milwaukee Tool.</p>
+            <p>I design and test body mounts for Viettel’s four-legged robots. At Milwaukee Tool, I designed an assembly tray and tested cordless drivers.</p>
             <div class="actions">
               <a class="primary" href="#work">View projects <span aria-hidden="true">↓</span></a>
               <a class="secondary" href="mailto:pttphysics@gmail.com">Email me <span aria-hidden="true">↗</span></a>
@@ -347,11 +358,11 @@
         <div class="section-heading">
           <h2 id="project-heading">Projects<span class="dot">.</span></h2>
           <div class="filters" role="group" aria-label="Filter projects">
-            <button type="button" data-filter="all" aria-pressed="true">All <span>6</span></button>
+            <button type="button" data-filter="all" aria-pressed="true">All <span>7</span></button>
             <button type="button" data-filter="industry" aria-pressed="false">Industry <span>2</span></button>
-            <button type="button" data-filter="design" aria-pressed="false">Design studies <span>4</span></button>
+            <button type="button" data-filter="design" aria-pressed="false">Design studies <span>5</span></button>
           </div>
-          <span class="sr" role="status" id="result-count">6 projects</span>
+          <span class="sr" role="status" id="result-count">7 projects</span>
         </div>
         <div class="projects">
           <a class="project" href="#case-viettel" data-group="industry">
@@ -363,32 +374,38 @@
           <a class="project" href="#case-milwaukee" data-group="industry">
             <div class="cover milwaukee"><img src="milwaukee-teardown.png" width="1724" height="600" alt="" class="" loading="eager" decoding="async"></div>
             <div class="card-meta">Milwaukee Tool · Internship</div>
-            <h3>M18 SURGE driver<span aria-hidden="true">↗</span></h3>
-            <p>I investigated why a driver bit could fall out and designed trays that make missing parts easier to spot.</p>
+            <h3>Assembly tray for power tools<span aria-hidden="true">↗</span></h3>
+            <p>I designed a tray that makes a missing part visible before assembly starts.</p>
           </a>
           <a class="project" href="#case-casting" data-group="design">
-            <div class="cover casting"><img src="casting-prototype-full.png" width="1011" height="764" alt="" class="" loading="eager" decoding="async"><img src="casting-prototype.png" width="718" height="533" alt="" class="alternate" loading="lazy" decoding="async"></div>
-            <div class="card-meta">University capstone</div>
-            <h3>Gravity casting machine<span aria-hidden="true">↗</span></h3>
-            <p>I helped build a hydraulic prototype that clamps a casting mold and tilts it through 90°.</p>
+            <div class="cover casting"><img src="casting-frame.webp" width="963" height="846" alt="" class="" loading="eager" decoding="async"><img src="casting-prototype.png" width="718" height="533" alt="" class="alternate" loading="lazy" decoding="async"></div>
+            <div class="card-meta">Capstone · Team of two</div>
+            <h3>Tilting casting machine<span aria-hidden="true">↗</span></h3>
+            <p>We built a hydraulic prototype to clamp and tilt a mold for aluminum drainage grates.</p>
+          </a>
+          <a class="project" href="#case-mold" data-group="design">
+            <div class="cover mold"><img src="buckle-flow.webp" width="812" height="484" alt="" class="" loading="lazy" decoding="async"><img src="buckle-tool.webp" width="557" height="566" alt="" class="alternate" loading="lazy" decoding="async"></div>
+            <div class="card-meta">Tooling design</div>
+            <h3>Six-cavity buckle mold<span aria-hidden="true">↗</span></h3>
+            <p>I designed a mold that releases six bag buckles at once without catching on their side features.</p>
           </a>
           <a class="project" href="#case-wheel" data-group="design">
             <div class="cover wheel"><img src="wheel-fea-stress.png" width="1260" height="498" alt="" class="" loading="lazy" decoding="async"><img src="wheel-fea-deform.png" width="1220" height="498" alt="" class="alternate" loading="lazy" decoding="async"></div>
-            <div class="card-meta">Structural simulation</div>
-            <h3>Composite wheel study<span aria-hidden="true">↗</span></h3>
-            <p>I compared two wheel designs under the same load. The composite model showed about 32% lower peak stress.</p>
-          </a>
-          <a class="project" href="#case-mold" data-group="design">
-            <div class="cover mold"><img src="mold-slider.png" width="982" height="624" alt="" class="" loading="lazy" decoding="async"><img src="mold-3d.png" width="890" height="496" alt="" class="alternate" loading="lazy" decoding="async"></div>
-            <div class="card-meta">Tooling design</div>
-            <h3>Injection mold<span aria-hidden="true">↗</span></h3>
-            <p>I designed a sliding mechanism that lets a plastic part release from the mold without catching.</p>
+            <div class="card-meta">Simulation · Team of three</div>
+            <h3>Steel vs. composite wheels<span aria-hidden="true">↗</span></h3>
+            <p>Our simulation predicted about 32% lower peak stress in a carbon-fiber wheel under the same load.</p>
           </a>
           <a class="project" href="#case-gearbox" data-group="design">
-            <div class="cover gearbox"><img src="gearbox-drawing.png" width="7021" height="4967" alt="" class="" loading="lazy" decoding="async"><img src="mfg-drawing.png" width="2482" height="1755" alt="" class="alternate" loading="lazy" decoding="async"></div>
+            <div class="cover gearbox"><img src="mixer-drive.webp" width="1450" height="1856" alt="" class="" loading="lazy" decoding="async"></div>
             <div class="card-meta">Machine design</div>
-            <h3>Reduction gearbox<span aria-hidden="true">↗</span></h3>
-            <p>I sized the gears and shafts for a 7.5 kW drive and planned how to machine an axle support.</p>
+            <h3>Mixer drive and gearbox<span aria-hidden="true">↗</span></h3>
+            <p>I designed a belt drive and gearbox to slow a motor from 1,430 to 71.5 rpm.</p>
+          </a>
+          <a class="project" href="#case-axle" data-group="design">
+            <div class="cover axle"><img src="drill-jig.webp" width="1450" height="1747" alt="" class="" loading="lazy" decoding="async"><img src="axle-part.webp" width="1450" height="1972" alt="" class="alternate" loading="lazy" decoding="async"></div>
+            <div class="card-meta">Manufacturing planning</div>
+            <h3>Axle support machining<span aria-hidden="true">↗</span></h3>
+            <p>I planned how to machine an axle support for a target of 100,000 parts per year.</p>
           </a>
         </div>
       </section>
@@ -402,9 +419,9 @@
             <p>I take robot parts from 3D models to machined hardware, working with suppliers and joining assembly and field tests.</p>
           </div>
           <div class="entry">
-            <div class="entry-title"><h3>Milwaukee Tool · TTI Vietnam</h3><span class="date">2024 – 2025</span></div>
+            <div class="entry-title"><h3>Milwaukee Tool · TTI Vietnam</h3><span class="date">12 weeks · 2025</span></div>
             <p class="role">Product Engineering Intern</p>
-            <p>I tested cordless drivers, investigated assembly problems and designed fixtures for the production line.</p>
+            <p>I designed a parts tray for assembly, tested cordless drivers and reviewed inspection data with the product engineering team.</p>
           </div>
           <div class="entry">
             <div class="entry-title"><h3>Additive Manufacturing &amp; Materials Lab</h3><span class="date">2022 – 2024</span></div>
@@ -425,12 +442,12 @@
           <a class="paper" href="https://doi.org/10.18494/SAM4536">
             <span class="date">Sensors and Materials · 2024</span>
             <h3>How print angle affects resin strength <span aria-hidden="true">↗</span></h3>
-            <p>Of the three angles we tested, samples printed at 90° withstood the most force in both tension and compression.</p>
+            <p>Of the three print angles we tested, 90° gave the highest strength in both tension (23.13 MPa) and compression (124.97 MPa).</p>
           </a>
           <a class="paper" href="https://doi.org/10.3233/ATDE230478">
             <span class="date">IOS Press · 2023</span>
             <h3>Impact resistance of 3D-printed wax <span aria-hidden="true">↗</span></h3>
-            <p>We struck printed samples and examined the fractures under a microscope. Samples printed at 90° had the highest impact strength.</p>
+            <p>We compared wax resin samples printed at 0°, 45° and 90°. The 90° samples resisted impact best, and the 0° samples fractured most easily.</p>
           </a>
         </div>
       </section>
@@ -499,28 +516,51 @@
         <div class="case-intro">
           <div>
             <p class="kicker">Milwaukee Tool · Internship</p>
-            <h1 id="case-milwaukee-title" tabindex="-1">M18 SURGE driver</h1>
-            <p class="tools">Siemens NX, Minitab, Teamcenter</p>
-            
-            <figure class="wide">
-              <a class="zoom" href="milwaukee-teardown.png" aria-label="Enlarge image. M18 SURGE driver teardown and internal components">
-                <img src="milwaukee-teardown.png" width="1724" height="600" alt="M18 SURGE driver teardown and internal components" class="" loading="lazy" decoding="async"><span aria-hidden="true">↗</span>
-              </a>
-              <figcaption>M18 SURGE driver teardown and internal components</figcaption>
-            </figure>
+            <h1 id="case-milwaukee-title" tabindex="-1">Assembly tray for power tools</h1>
+            <p class="tools">Siemens NX · 3D printing · Minitab</p>
+            <figure class="tray">
+<svg viewBox="0 0 540 294" role="img" aria-label="Concept sketch of an assembly tray with a screw, washer, empty hexagonal recess and pin in assembly order">
+<defs>
+<linearGradient id="steel" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#bdcbd7"/><stop offset="1" stop-color="#607c96"/></linearGradient>
+</defs>
+<rect x="12" y="74" width="516" height="177" rx="22" fill="#30465b"/>
+<rect x="12" y="66" width="516" height="177" rx="22" fill="#425f79" stroke="#6486a5" stroke-width="2"/>
+<g fill="#0c1826" stroke="#7294b2" stroke-width="2">
+<path d="M39 133h36v10h59v32H75v10H39Z"/>
+<circle cx="208" cy="159" r="44"/>
+<path d="M316 119h46l23 40-23 40h-46l-23-40Z" stroke="#ffc56b" stroke-width="3" stroke-dasharray="6 4"/>
+<rect x="439" y="103" width="36" height="112" rx="9"/>
+</g>
+<g fill="url(#steel)">
+<path d="M45 138h24v10h59v22H69v10H45Z"/>
+<path d="M75 148v22m7-22v22m7-22v22m7-22v22m7-22v22m7-22v22m7-22v22" stroke="#486175" stroke-width="3"/>
+<circle cx="208" cy="159" r="27" fill="none" stroke="url(#steel)" stroke-width="23"/>
+<rect x="445" y="109" width="24" height="100" rx="5"/>
+</g>
+<g fill="#ffc56b" text-anchor="middle" font-size="18" font-weight="600">
+<text x="339" y="31">Missing part</text>
+<path d="M339 43v61m-6-6 6 6 6-6" fill="none" stroke="#ffc56b" stroke-width="2"/>
+<text class="pulse" x="339" y="167" font-size="26">?</text>
+</g>
+<text x="17" y="281" fill="#b8cfe2" font-size="16">Assembly order</text>
+<path d="M157 275h360l-7-6m7 6-7 6" fill="none" stroke="#91c8ff" stroke-width="2"/>
+</svg>
+<figcaption>Concept sketch with example parts. An empty recess flags an incomplete kit.</figcaption>
+</figure>
+
           </div>
           <div class="case-notes">
-            <h2>The challenge</h2><p>A driver bit could slip out of the chuck. I needed to find which part of the mechanism was responsible.</p>
-            <h2>My contribution</h2><p>I took the driver apart and ran tests with different springs to isolate the cause. In a separate assembly task, I designed 3D-printed trays with a dedicated position for each part.</p>
-            <h2>Outcome</h2><p>The tests pointed to a difference in the angle of the locking sleeve. I also reviewed inspection reports to check how consistently parts were made across production batches.</p>
+            <h2>The challenge</h2><p>When several small parts share a bin, a missing piece can be easy to overlook. How could an operator check a kit at a glance?</p>
+            <h2>My contribution</h2><p>I read the part drawings and mapped the assembly sequence. In Siemens NX, I gave each component its own recess, sized to fit the part and arranged in the order it would be used.</p>
+            <h2>Outcome</h2><p>The design leaves a visible gap when a part is missing. I also designed the tray to limit the amount of plastic needed for printing. During the same internship, I also took apart cordless drivers, reviewed test results and used Minitab to study variation in production parts.</p>
           </div>
         </div>
         <div class="gallery">
             <figure class="wide">
-              <a class="zoom" href="milwaukee-cpk.png" aria-label="Enlarge image. My internship tasks across testing, issue analysis and tooling">
-                <img src="milwaukee-cpk.png" width="955" height="584" alt="My internship tasks across testing, issue analysis and tooling" class="" loading="lazy" decoding="async"><span aria-hidden="true">↗</span>
+              <a class="zoom" href="milwaukee-teardown.png" aria-label="Enlarge image. Cordless driver teardown during a separate product testing task">
+                <img src="milwaukee-teardown.png" width="1724" height="600" alt="Cordless driver teardown during a separate product testing task" class="" loading="lazy" decoding="async"><span aria-hidden="true">↗</span>
               </a>
-              <figcaption>My internship tasks across testing, issue analysis and tooling</figcaption>
+              <figcaption>Cordless driver teardown during a separate product testing task</figcaption>
             </figure>
         </div>
         <div class="case-links">
@@ -532,87 +572,35 @@
         <a href="#work" class="back">← All projects</a>
         <div class="case-intro">
           <div>
-            <p class="kicker">University capstone</p>
-            <h1 id="case-casting-title" tabindex="-1">Gravity casting machine</h1>
-            <p class="tools">SolidWorks, ANSYS, hydraulic circuit design</p>
+            <p class="kicker">Capstone · Team of two</p>
+            <h1 id="case-casting-title" tabindex="-1">Tilting casting machine</h1>
+            <p class="tools">SolidWorks · AutoCAD · Hydraulics</p>
             
             <figure class="wide">
-              <a class="zoom" href="casting-prototype-full.png" aria-label="Enlarge image. Hydraulic cylinder and valve assembly on the prototype">
-                <img src="casting-prototype-full.png" width="1011" height="764" alt="Hydraulic cylinder and valve assembly on the prototype" class="" loading="lazy" decoding="async"><span aria-hidden="true">↗</span>
+              <a class="zoom" href="casting-frame.webp" aria-label="Enlarge image. Guide rods and plates during assembly of the rotating frame">
+                <img src="casting-frame.webp" width="963" height="846" alt="Guide rods and plates during assembly of the rotating frame" class="" loading="lazy" decoding="async"><span aria-hidden="true">↗</span>
               </a>
-              <figcaption>Hydraulic cylinder and valve assembly on the prototype</figcaption>
+              <figcaption>Guide rods and plates during assembly of the rotating frame</figcaption>
             </figure>
           </div>
           <div class="case-notes">
-            <h2>The challenge</h2><p>A casting mold has to close securely and tilt through a quarter turn. I worked on the mechanism that controls both movements.</p>
-            <h2>My contribution</h2><p>I calculated where to place the cylinders and how far they needed to travel. I designed the frame and hydraulic circuit, then helped fabricate the frame and connect the hydraulics.</p>
-            <h2>Outcome</h2><p>I tested the clamping cycle on the prototype. A separate simulation predicted that the core plate would bend by 0.0032 mm under the clamping load.</p>
+            <h2>The challenge</h2><p>A heavy mold needs to stay closed as it tilts through 90°. The cylinders also need enough clearance throughout the turn.</p>
+            <h2>My contribution</h2><p>I worked on cylinder placement and travel, the supporting frame and the hydraulic circuit. We checked the motion in CAD, prepared fabrication drawings and assembled the prototype.</p>
+            <h2>Outcome</h2><p>The prototype completed repeated cycles. We noticed slight movement at the base when the cylinders changed speed. We proposed adjustable supports to steady the frame and a shorter route for the hoses.</p>
           </div>
         </div>
         <div class="gallery">
-            <figure class="wide">
-              <a class="zoom" href="casting-drawing.png" aria-label="Enlarge image. Exploded assembly drawing and parts list">
-                <img src="casting-drawing.png" width="7021" height="4967" alt="Exploded assembly drawing and parts list" class="" loading="lazy" decoding="async"><span aria-hidden="true">↗</span>
+            <figure class="">
+              <a class="zoom" href="casting-prototype-full.png" aria-label="Enlarge image. Hydraulic cylinder and hose routing">
+                <img src="casting-prototype-full.png" width="1011" height="764" alt="Hydraulic cylinder and hose routing" class="" loading="lazy" decoding="async"><span aria-hidden="true">↗</span>
               </a>
-              <figcaption>Exploded assembly drawing and parts list</figcaption>
+              <figcaption>Hydraulic cylinder and hose routing</figcaption>
             </figure>
             <figure class="">
-              <a class="zoom" href="casting-kinematics-calc.png" aria-label="Enlarge image. Cylinder position and travel calculation">
-                <img src="casting-kinematics-calc.png" width="795" height="743" alt="Cylinder position and travel calculation" class="" loading="lazy" decoding="async"><span aria-hidden="true">↗</span>
+              <a class="zoom" href="casting-prototype.png" aria-label="Enlarge image. Pivot brackets during fabrication">
+                <img src="casting-prototype.png" width="718" height="533" alt="Pivot brackets during fabrication" class="" loading="lazy" decoding="async"><span aria-hidden="true">↗</span>
               </a>
-              <figcaption>Cylinder position and travel calculation</figcaption>
-            </figure>
-            <figure class="">
-              <a class="zoom" href="casting-coreplate-fea.png" aria-label="Enlarge image. Simulated core plate stress and displacement">
-                <img src="casting-coreplate-fea.png" width="1342" height="500" alt="Simulated core plate stress and displacement" class="" loading="lazy" decoding="async"><span aria-hidden="true">↗</span>
-              </a>
-              <figcaption>Simulated core plate stress and displacement</figcaption>
-            </figure>
-            <figure class="">
-              <a class="zoom" href="casting-hydraulic-circuit.png" aria-label="Enlarge image. Hydraulic circuit and electrical controls">
-                <img src="casting-hydraulic-circuit.png" width="1001" height="635" alt="Hydraulic circuit and electrical controls" class="" loading="lazy" decoding="async"><span aria-hidden="true">↗</span>
-              </a>
-              <figcaption>Hydraulic circuit and electrical controls</figcaption>
-            </figure>
-            <figure class="">
-              <a class="zoom" href="casting-prototype.png" aria-label="Enlarge image. Fabricated pivot brackets">
-                <img src="casting-prototype.png" width="718" height="533" alt="Fabricated pivot brackets" class="" loading="lazy" decoding="async"><span aria-hidden="true">↗</span>
-              </a>
-              <figcaption>Fabricated pivot brackets</figcaption>
-            </figure>
-        </div>
-        <div class="case-links">
-          <a class="back" href="#work">← All projects</a>
-          <a class="more" href="#case-wheel">Next project <span aria-hidden="true">→</span></a>
-        </div>
-      </article>
-      <article class="case wrap" id="case-wheel" aria-labelledby="case-wheel-title">
-        <a href="#work" class="back">← All projects</a>
-        <div class="case-intro">
-          <div>
-            <p class="kicker">Structural simulation</p>
-            <h1 id="case-wheel-title" tabindex="-1">Composite wheel study</h1>
-            <p class="tools">ANSYS Mechanical</p>
-            
-            <figure class="wide">
-              <a class="zoom" href="wheel-fea-stress.png" aria-label="Enlarge image. Peak stress in the composite wheel (left) and steel wheel (right)">
-                <img src="wheel-fea-stress.png" width="1260" height="498" alt="Peak stress in the composite wheel (left) and steel wheel (right)" class="" loading="lazy" decoding="async"><span aria-hidden="true">↗</span>
-              </a>
-              <figcaption>Peak stress in the composite wheel (left) and steel wheel (right)</figcaption>
-            </figure>
-          </div>
-          <div class="case-notes">
-            <h2>The challenge</h2><p>How would a carbon-fiber composite wheel compare with a steel wheel under the same radial load?</p>
-            <h2>My contribution</h2><p>I modeled both wheels in ANSYS and applied the same 19.35 kN load. I compared the highest stress in each model and how much the rim moved.</p>
-            <h2>Outcome</h2><p>Peak stress fell from 110.55 MPa in the steel model to 75.342 MPa in the composite model, a 31.85% reduction. Predicted deformation fell by 15.5%. These results come from simulation.</p>
-          </div>
-        </div>
-        <div class="gallery">
-            <figure class="wide">
-              <a class="zoom" href="wheel-fea-deform.png" aria-label="Enlarge image. Predicted displacement under the same load">
-                <img src="wheel-fea-deform.png" width="1220" height="498" alt="Predicted displacement under the same load" class="" loading="lazy" decoding="async"><span aria-hidden="true">↗</span>
-              </a>
-              <figcaption>Predicted displacement under the same load</figcaption>
+              <figcaption>Pivot brackets during fabrication</figcaption>
             </figure>
         </div>
         <div class="case-links">
@@ -625,34 +613,68 @@
         <div class="case-intro">
           <div>
             <p class="kicker">Tooling design</p>
-            <h1 id="case-mold-title" tabindex="-1">Injection mold</h1>
-            <p class="tools">Siemens NX, SolidWorks</p>
+            <h1 id="case-mold-title" tabindex="-1">Six-cavity buckle mold</h1>
+            <p class="tools">Creo Parametric · EMX · Moldex3D</p>
             
             <figure class="wide">
-              <a class="zoom" href="mold-slider.png" aria-label="Enlarge image. Slider guides and locking surfaces">
-                <img src="mold-slider.png" width="982" height="624" alt="Slider guides and locking surfaces" class="" loading="lazy" decoding="async"><span aria-hidden="true">↗</span>
+              <a class="zoom" href="buckle-flow.webp" aria-label="Enlarge image. Simulated flow of plastic from the central inlet to six buckles">
+                <img src="buckle-flow.webp" width="812" height="484" alt="Simulated flow of plastic from the central inlet to six buckles" class="" loading="lazy" decoding="async"><span aria-hidden="true">↗</span>
               </a>
-              <figcaption>Slider guides and locking surfaces</figcaption>
+              <figcaption>Simulated flow of plastic from the central inlet to six buckles</figcaption>
             </figure>
           </div>
           <div class="case-notes">
-            <h2>The challenge</h2><p>A recessed feature on the plastic part would trap it in a conventional two-piece mold.</p>
-            <h2>My contribution</h2><p>I modeled the mold halves, cooling channels and ejector plates. I used angled pins to move the side cores out of the way as the mold opens.</p>
-            <h2>Outcome</h2><p>The design gives the part a clear path out of the mold. The drawings show how the slides are guided and locked during molding.</p>
+            <h2>The challenge</h2><p>The buckles have recessed features that would catch if the mold simply pulled apart. Adding moving side pieces takes up space inside the tool.</p>
+            <h2>My contribution</h2><p>I calculated how many parts the press could hold closed, then arranged six cavities in a three-plate mold. Sliding cores move sideways to clear the recesses before ejection.</p>
+            <h2>Outcome</h2><p>The clamping calculation allowed up to eight cavities. Choosing six left room for the slides. I used Moldex3D to check how plastic reached each cavity and where air could get trapped.</p>
           </div>
         </div>
         <div class="gallery">
             <figure class="">
-              <a class="zoom" href="mold-3d.png" aria-label="Enlarge image. Plastic part with the recessed feature">
-                <img src="mold-3d.png" width="890" height="496" alt="Plastic part with the recessed feature" class="" loading="lazy" decoding="async"><span aria-hidden="true">↗</span>
+              <a class="zoom" href="buckle-tool.webp" aria-label="Enlarge image. Exploded mold layout with sliding cores on both sides">
+                <img src="buckle-tool.webp" width="557" height="566" alt="Exploded mold layout with sliding cores on both sides" class="" loading="lazy" decoding="async"><span aria-hidden="true">↗</span>
               </a>
-              <figcaption>Plastic part with the recessed feature</figcaption>
+              <figcaption>Exploded mold layout with sliding cores on both sides</figcaption>
             </figure>
             <figure class="">
-              <a class="zoom" href="mold-cam.png" aria-label="Enlarge image. Side cores in the mold assembly">
-                <img src="mold-cam.png" width="694" height="432" alt="Side cores in the mold assembly" class="" loading="lazy" decoding="async"><span aria-hidden="true">↗</span>
+              <a class="zoom" href="mold-3d.png" aria-label="Enlarge image. Buckle geometry showing the recessed features">
+                <img src="mold-3d.png" width="890" height="496" alt="Buckle geometry showing the recessed features" class="" loading="lazy" decoding="async"><span aria-hidden="true">↗</span>
               </a>
-              <figcaption>Side cores in the mold assembly</figcaption>
+              <figcaption>Buckle geometry showing the recessed features</figcaption>
+            </figure>
+        </div>
+        <div class="case-links">
+          <a class="back" href="#work">← All projects</a>
+          <a class="more" href="#case-wheel">Next project <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article class="case wrap" id="case-wheel" aria-labelledby="case-wheel-title">
+        <a href="#work" class="back">← All projects</a>
+        <div class="case-intro">
+          <div>
+            <p class="kicker">Simulation · Team of three</p>
+            <h1 id="case-wheel-title" tabindex="-1">Steel vs. composite wheels</h1>
+            <p class="tools">ANSYS Mechanical · Finite element analysis</p>
+            
+            <figure class="wide">
+              <a class="zoom" href="wheel-fea-stress.png" aria-label="Enlarge image. Predicted stress in the composite wheel (left) and steel wheel (right)">
+                <img src="wheel-fea-stress.png" width="1260" height="498" alt="Predicted stress in the composite wheel (left) and steel wheel (right)" class="" loading="lazy" decoding="async"><span aria-hidden="true">↗</span>
+              </a>
+              <figcaption>Predicted stress in the composite wheel (left) and steel wheel (right)</figcaption>
+            </figure>
+          </div>
+          <div class="case-notes">
+            <h2>The challenge</h2><p>How would a carbon-fiber and epoxy wheel compare with a steel wheel on the same vehicle?</p>
+            <h2>Our approach</h2><p>Our team multiplied the vehicle weight by 1.5 to account for impact, then divided the load across four wheels. We applied 7.25 kN per wheel and 0.4 MPa of tire pressure in both models.</p>
+            <h2>Outcome</h2><p>Peak stress reached 110.55 MPa in steel and 75.34 MPa in the composite. A physical test would still be needed to assess road performance.</p>
+          </div>
+        </div>
+        <div class="gallery">
+            <figure class="wide">
+              <a class="zoom" href="wheel-fea-deform.png" aria-label="Enlarge image. Predicted displacement under the same loading conditions">
+                <img src="wheel-fea-deform.png" width="1220" height="498" alt="Predicted displacement under the same loading conditions" class="" loading="lazy" decoding="async"><span aria-hidden="true">↗</span>
+              </a>
+              <figcaption>Predicted displacement under the same loading conditions</figcaption>
             </figure>
         </div>
         <div class="case-links">
@@ -665,28 +687,56 @@
         <div class="case-intro">
           <div>
             <p class="kicker">Machine design</p>
-            <h1 id="case-gearbox-title" tabindex="-1">Reduction gearbox</h1>
-            <p class="tools">AutoCAD, SolidWorks</p>
+            <h1 id="case-gearbox-title" tabindex="-1">Mixer drive and gearbox</h1>
+            <p class="tools">Power transmission · Shaft sizing · Assembly drawings</p>
             
             <figure class="wide">
-              <a class="zoom" href="gearbox-drawing.png" aria-label="Enlarge image. Section views of the gearbox and its components">
-                <img src="gearbox-drawing.png" width="7021" height="4967" alt="Section views of the gearbox and its components" class="" loading="lazy" decoding="async"><span aria-hidden="true">↗</span>
+              <a class="zoom" href="mixer-drive.webp" aria-label="Enlarge image. Gearbox elevation and section through the two shafts">
+                <img src="mixer-drive.webp" width="1450" height="1856" alt="Gearbox elevation and section through the two shafts" class="" loading="lazy" decoding="async"><span aria-hidden="true">↗</span>
               </a>
-              <figcaption>Section views of the gearbox and its components</figcaption>
+              <figcaption>Gearbox elevation and section through the two shafts</figcaption>
             </figure>
           </div>
           <div class="case-notes">
-            <h2>The challenge</h2><p>The drive needed to turn a high-speed input into slower rotation with more torque at the output.</p>
-            <h2>My contribution</h2><p>I calculated the gear ratio and shaft loads, checked the shafts for fatigue and prepared an assembly drawing. I also designed a fixture to hold an axle support during machining.</p>
-            <h2>Outcome</h2><p>The calculated output was 797 N·m at 71.5 rpm. For the axle support, I developed a seven-step machining plan and specified how the part would be held in position.</p>
+            <h2>The challenge</h2><p>A mixing drum designed for 14.8 tonnes of material per hour needed to turn at about 71 rpm.</p>
+            <h2>My contribution</h2><p>I split the speed reduction between a belt drive and a gear pair. I calculated shaft loads, checked fatigue resistance and drew the assembly to show how the shafts and bearings fit inside the housing.</p>
+            <h2>Outcome</h2><p>The belt reduced speed by a factor of four and the gears by another five. The calculated gearbox output was 797 N·m at 71.5 rpm.</p>
+          </div>
+        </div>
+        <div class="gallery">
+        </div>
+        <div class="case-links">
+          <a class="back" href="#work">← All projects</a>
+          <a class="more" href="#case-axle">Next project <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article class="case wrap" id="case-axle" aria-labelledby="case-axle-title">
+        <a href="#work" class="back">← All projects</a>
+        <div class="case-intro">
+          <div>
+            <p class="kicker">Manufacturing planning</p>
+            <h1 id="case-axle-title" tabindex="-1">Axle support machining</h1>
+            <p class="tools">Process planning · Jig design · Tolerance analysis</p>
+            
+            <figure class="wide">
+              <a class="zoom" href="drill-jig.webp" aria-label="Enlarge image. Front and plan views of the four-hole drilling jig">
+                <img src="drill-jig.webp" width="1450" height="1747" alt="Front and plan views of the four-hole drilling jig" class="" loading="lazy" decoding="async"><span aria-hidden="true">↗</span>
+              </a>
+              <figcaption>Front and plan views of the four-hole drilling jig</figcaption>
+            </figure>
+          </div>
+          <div class="case-notes">
+            <h2>The challenge</h2><p>Each casting needs the same bore and mounting hole locations. Every time the part moves to a new setup, a positioning error can carry over to the next cut.</p>
+            <h2>My contribution</h2><p>I compared two machining sequences and chose the one that simplified fixture design. I planned the milling, drilling, boring and tapping operations and drew the fixtures for holding the part.</p>
+            <h2>Outcome</h2><p>I specified a 0.02 mm alignment limit between the locating pin and mandrel axes to keep them parallel. The drawings show how the jig locates and clamps the casting for drilling.</p>
           </div>
         </div>
         <div class="gallery">
             <figure class="wide">
-              <a class="zoom" href="mfg-drawing.png" aria-label="Enlarge image. Axle support dimensions and machining tolerances">
-                <img src="mfg-drawing.png" width="2482" height="1755" alt="Axle support dimensions and machining tolerances" class="" loading="lazy" decoding="async"><span aria-hidden="true">↗</span>
+              <a class="zoom" href="axle-part.webp" aria-label="Enlarge image. Section and mounting hole pattern of the axle support">
+                <img src="axle-part.webp" width="1450" height="1972" alt="Section and mounting hole pattern of the axle support" class="" loading="lazy" decoding="async"><span aria-hidden="true">↗</span>
               </a>
-              <figcaption>Axle support dimensions and machining tolerances</figcaption>
+              <figcaption>Section and mounting hole pattern of the axle support</figcaption>
             </figure>
         </div>
         <div class="case-links">
