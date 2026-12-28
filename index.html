@@ -313,6 +313,15 @@ video{aspect-ratio:848/464;background:black;object-fit:contain}
 .mechanism p,.mechanism figcaption{margin:6px 16px;line-height:1.5}
 .mechanism p{min-height:4.5em}
 .case-intro>*{min-width:0}
+
+.mechanism .space,.mechanism .camera,.hint,.live3 canvas[hidden]{display:none}
+.live3 .space{display:block;padding:0;background:radial-gradient(ellipse at 50% 55%,#324a60,#101a27 73%);border-radius:15px}
+.live3 .camera{display:flex;gap:6px;justify-content:center;padding:6px}
+.live3 .hint{display:inline}.camera button{background:#233953;color:white;font-size:14px;width:auto;min-width:42px;padding:8px 13px}
+.camera button:hover{background:#436180}
+.spec{margin:0 0 36px;padding:24px 0;border-block:1px solid #303845}
+.spec h2{font-size:24px}.spec div{display:flex;gap:12px 30px;flex-wrap:wrap;color:var(--blue);margin:14px 0}
+.spec p{line-height:1.6;color:var(--soft);max-width:86ch;margin:10px 0}
 </style>
 </head>
 <body>
@@ -389,13 +398,13 @@ video{aspect-ratio:848/464;background:black;object-fit:contain}
             <p>I designed a tray that makes a missing part visible before assembly starts.</p>
           </a>
           <a class="project" href="#case-casting" data-group="design">
-            <div class="cover casting"><span class="badge">▶ Animation</span><img src="casting-frame.webp" width="963" height="846" alt="" class="" loading="eager" decoding="async"><img src="casting-prototype.png" width="718" height="533" alt="" class="alternate" loading="lazy" decoding="async"></div>
+            <div class="cover casting"><span class="badge">▶ 3D view</span><img src="casting-frame.webp" width="963" height="846" alt="" class="" loading="eager" decoding="async"><img src="casting-prototype.png" width="718" height="533" alt="" class="alternate" loading="lazy" decoding="async"></div>
             <div class="card-meta">Capstone · Team of two</div>
             <h3>Tilting casting machine<span aria-hidden="true">↗</span></h3>
             <p>We built a hydraulic prototype to clamp and tilt a mold for aluminum drainage grates.</p>
           </a>
           <a class="project" href="#case-mold" data-group="design">
-            <div class="cover mold"><span class="badge">▶ Animation</span><img src="buckle-flow.webp" width="812" height="484" alt="" class="" loading="lazy" decoding="async"><img src="buckle-tool.webp" width="557" height="566" alt="" class="alternate" loading="lazy" decoding="async"></div>
+            <div class="cover mold"><span class="badge">▶ 3D view</span><img src="buckle-flow.webp" width="812" height="484" alt="" class="" loading="lazy" decoding="async"><img src="buckle-tool.webp" width="557" height="566" alt="" class="alternate" loading="lazy" decoding="async"></div>
             <div class="card-meta">Tooling design</div>
             <h3>Six-cavity buckle mold<span aria-hidden="true">↗</span></h3>
             <p>I designed a mold that releases six bag buckles at once without catching on their side features.</p>
@@ -407,7 +416,7 @@ video{aspect-ratio:848/464;background:black;object-fit:contain}
             <p>Our simulation predicted about 32% lower peak stress in a carbon-fiber wheel under the same load.</p>
           </a>
           <a class="project" href="#case-gearbox" data-group="design">
-            <div class="cover gearbox"><span class="badge">▶ Animation</span><img src="mixer-drive.webp" width="1450" height="1856" alt="" class="" loading="lazy" decoding="async"></div>
+            <div class="cover gearbox"><span class="badge">▶ 3D view</span><img src="mixer-drive.webp" width="1450" height="1856" alt="" class="" loading="lazy" decoding="async"></div>
             <div class="card-meta">Machine design</div>
             <h3>Mixer drive and gearbox<span aria-hidden="true">↗</span></h3>
             <p>I designed a belt drive and gearbox to slow a motor from 1,430 to 71.5 rpm.</p>
@@ -587,7 +596,7 @@ video{aspect-ratio:848/464;background:black;object-fit:contain}
             <h1 id="case-casting-title" tabindex="-1">Tilting casting machine</h1>
             <p class="tools">SolidWorks · AutoCAD · Hydraulics</p>
             
-            <figure class="mechanism" data-kind="casting"><canvas width="1440" height="720" aria-label="Tilting casting machine operating principle"></canvas><div><button type="button">Play</button><input aria-label="Cycle position" type="range" min="0" max="1000" value="0"></div><p></p><figcaption>Operating principle · Simplified geometry and timing</figcaption></figure>
+            <figure class="mechanism" data-kind="casting"><div class="space"></div><div class="camera"><button data-camera="1.2" aria-label="Zoom in">+</button><button data-camera=".83333" aria-label="Zoom out">−</button><button data-camera="front">Front</button><button data-camera="reset">Reset</button></div><canvas width="1440" height="720" aria-label="Tilting casting machine operating principle"></canvas><div><button type="button">Play</button><input aria-label="Cycle position" type="range" min="0" max="1000" value="0"></div><p></p><figcaption><span class="hint">Drag to rotate · </span>Illustrative geometry and timing</figcaption></figure>
           </div>
           <div class="case-notes">
             <h2>The challenge</h2><p>A heavy mold needs to stay closed as it tilts through 90°. The cylinders also need enough clearance throughout the turn.</p>
@@ -595,7 +604,7 @@ video{aspect-ratio:848/464;background:black;object-fit:contain}
             <h2>Outcome</h2><p>The prototype completed repeated cycles. We noticed slight movement at the base when the cylinders changed speed. We proposed adjustable supports to steady the frame and a shorter route for the hoses.</p>
           </div>
         </div>
-        <div class="gallery"><figure class="wide">
+        <section class="spec"><h2>Hydraulic drive</h2><div><strong>90° tilt</strong><strong>100 mm opening</strong><strong>Ø35 mm guides</strong></div><p>A central cylinder closes the mold along four C45 steel guide shafts. Two side cylinders then turn the frame together. The frame returns before the mold opens.</p><p>The calculated minimum guide diameter was 33.8 mm. We selected 35 mm shafts and used 15 mm side plates to support the rotating assembly.</p></section><div class="gallery"><figure class="wide">
               <a class="zoom" href="casting-frame.webp" aria-label="Enlarge image. Guide rods and plates during assembly of the rotating frame">
                 <img src="casting-frame.webp" width="963" height="846" alt="Guide rods and plates during assembly of the rotating frame" class="" loading="lazy" decoding="async"><span aria-hidden="true">↗</span>
               </a>
@@ -627,7 +636,7 @@ video{aspect-ratio:848/464;background:black;object-fit:contain}
             <h1 id="case-mold-title" tabindex="-1">Six-cavity buckle mold</h1>
             <p class="tools">Creo Parametric · EMX · Moldex3D</p>
             
-            <figure class="mechanism" data-kind="mold"><canvas width="1440" height="720" aria-label="Six-cavity buckle mold operating principle"></canvas><div><button type="button">Play</button><input aria-label="Cycle position" type="range" min="0" max="1000" value="0"></div><p></p><figcaption>Operating principle · Simplified geometry and timing</figcaption></figure>
+            <figure class="mechanism" data-kind="mold"><div class="space"></div><div class="camera"><button data-camera="1.2" aria-label="Zoom in">+</button><button data-camera=".83333" aria-label="Zoom out">−</button><button data-camera="front">Front</button><button data-camera="reset">Reset</button></div><canvas width="1440" height="720" aria-label="Six-cavity buckle mold operating principle"></canvas><div><button type="button">Play</button><input aria-label="Cycle position" type="range" min="0" max="1000" value="0"></div><p></p><figcaption><span class="hint">Drag to rotate · </span>Illustrative geometry and timing</figcaption></figure>
           </div>
           <div class="case-notes">
             <h2>The challenge</h2><p>The buckles have recessed features that would catch if the mold simply pulled apart. Adding moving side pieces takes up space inside the tool.</p>
@@ -635,7 +644,7 @@ video{aspect-ratio:848/464;background:black;object-fit:contain}
             <h2>Outcome</h2><p>The clamping calculation allowed up to eight cavities. Choosing six left room for the slides. I used Moldex3D to check how plastic reached each cavity and where air could get trapped.</p>
           </div>
         </div>
-        <div class="gallery"><figure class="wide">
+        <section class="spec"><h2>Buckle tooling</h2><div><strong>500 × 500 mm base</strong><strong>Ø8 mm cooling</strong><strong>12.12 g per part</strong></div><p>The six cavities share a central feed. While the mold opens, angled pins move the green slides sideways so the ejectors can lift the buckles clear.</p><p>For a 2 mm part wall, I selected parallel cooling channels spaced 20 mm apart. The flow study gave an injection pressure of 88.7 MPa, which I used to check the press capacity.</p></section><div class="gallery"><figure class="wide">
               <a class="zoom" href="buckle-flow.webp" aria-label="Enlarge image. Simulated flow of plastic from the central inlet to six buckles">
                 <img src="buckle-flow.webp" width="812" height="484" alt="Simulated flow of plastic from the central inlet to six buckles" class="" loading="lazy" decoding="async"><span aria-hidden="true">↗</span>
               </a>
@@ -701,15 +710,15 @@ video{aspect-ratio:848/464;background:black;object-fit:contain}
             <h1 id="case-gearbox-title" tabindex="-1">Mixer drive and gearbox</h1>
             <p class="tools">Power transmission · Shaft sizing · Assembly drawings</p>
             
-            <figure class="mechanism" data-kind="gearbox"><canvas width="1440" height="720" aria-label="Mixer drive and gearbox operating principle"></canvas><div><button type="button">Play</button><input aria-label="Cycle position" type="range" min="0" max="1000" value="0"></div><p></p><figcaption>Operating principle · Simplified geometry and timing</figcaption></figure>
+            <figure class="mechanism" data-kind="gearbox"><div class="space"></div><div class="camera"><button data-camera="1.2" aria-label="Zoom in">+</button><button data-camera=".83333" aria-label="Zoom out">−</button><button data-camera="front">Front</button><button data-camera="reset">Reset</button></div><canvas width="1440" height="720" aria-label="Mixer drive and gearbox operating principle"></canvas><div><button type="button">Play</button><input aria-label="Cycle position" type="range" min="0" max="1000" value="0"></div><p></p><figcaption><span class="hint">Drag to rotate · </span>Illustrative geometry and timing</figcaption></figure>
           </div>
           <div class="case-notes">
             <h2>The challenge</h2><p>A mixing drum designed for 14.8 tonnes of material per hour needed to turn at about 71 rpm.</p>
             <h2>My contribution</h2><p>I split the speed reduction between a belt drive and a gear pair. I calculated shaft loads, checked fatigue resistance and drew the assembly to show how the shafts and bearings fit inside the housing.</p>
-            <h2>Outcome</h2><p>The belt reduced speed by a factor of four and the gears by another five. The calculated gearbox output was 797 N·m at 71.5 rpm.</p>
+            <h2>Outcome</h2><p>The belt reduced speed by a factor of four and the gears by another five. At the nominal ratios, I calculated 797 N·m at 71.5 rpm.</p>
           </div>
         </div>
-        <div class="gallery"><figure class="wide">
+        <section class="spec"><h2>Helical gear pair</h2><div><strong>22 / 108 teeth</strong><strong>200 mm shaft spacing</strong><strong>63 mm face width</strong></div><p>The motor drives two V-belts. The project uses a nominal 4:1 belt stage and 5:1 gear stage for a target of 71.5 rpm. The detailed tooth counts give 4.91:1, or 72.8 rpm at a 357.5 rpm input. The cutaway shows the gears with the upper housing and belts removed.</p><p>I used a 3 mm normal module and a 12.83° helix angle. The opposing tooth angles let the gears mesh on parallel shafts. I checked the shafts for fatigue using the calculated loads.</p></section><div class="gallery"><figure class="wide">
               <a class="zoom" href="mixer-drive.webp" aria-label="Enlarge image. Gearbox elevation and section through the two shafts">
                 <img src="mixer-drive.webp" width="1450" height="1856" alt="Gearbox elevation and section through the two shafts" class="" loading="lazy" decoding="async"><span aria-hidden="true">↗</span>
               </a>
@@ -906,10 +915,10 @@ video{aspect-ratio:848/464;background:black;object-fit:contain}
       }
     }
     window.addEventListener('hashchange', navigate);
-    navigate();
+    navigate(); window.addEventListener('load',navigate);
 
   for(const panel of document.querySelectorAll('.mechanism')){
- const cv=panel.querySelector('canvas'),c=cv.getContext('2d'),btn=panel.querySelector('button'),bar=panel.querySelector('input'),note=panel.querySelector('p'),id=panel.dataset.kind;
+ const cv=panel.querySelector('canvas'),c=cv.getContext('2d'),btn=panel.querySelector('button:not([data-camera])'),bar=panel.querySelector('input'),note=panel.querySelector('p'),id=panel.dataset.kind;
  c.scale(2,2);
  const blue='#73bcff',orange='#ff9958',dark='#101a27',steel='#627e98',white='#e0eefb',mint='#63e4c3',tau=2*Math.PI;
  function box(x,y,w,h,f,r=5){c.fillStyle=f;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
@@ -938,7 +947,7 @@ video{aspect-ratio:848/464;background:black;object-fit:contain}
  gear(305,180,20,12,a*5,blue);gear(425,180,100,60,Math.PI/60-a,orange);
  line(525,180,629,180,steel,2);label(620,164,'Output',orange);
  label(110,327,'1,430 rpm',mint);label(305,327,'357.5 rpm',blue);label(550,327,'71.5 rpm',orange);
- text='One output turn takes 20 motor turns. The meshing gears reverse direction.';
+ text='The orange pinion drives the larger blue gear in the opposite direction.';
  }else if(id==='casting'){
  const clamp=ramp(.03,.2)-ramp(.78,.95),angle=(ramp(.22,.44)-ramp(.54,.76))*Math.PI/2;
  c.save();c.translate(72,95);c.scale(.78,.78);box(75,314,570,16,steel);box(436,161,32,155,steel);
@@ -966,13 +975,13 @@ video{aspect-ratio:848/464;background:black;object-fit:contain}
  }
  for(let s of [-1,1]){let x=360+s*(150+open*83);box(x-43,195,86,42,mint);line(x-12*s,173-open*57,x+15*s,231,white,7)}
  label(360,345,'Side cores',mint);
- text=t<.36?'Plastic fills six cavities and cools. Two are shown in section.':t<.58?'The plates separate and the green side cores clear the recesses.':t<.81?'Ejector pins lift the buckles free.':'The pins return and the plates close for the next shot.';
+ text=t<.36?'Plastic fills six cavities and cools.':t<.58?'The plates separate and the green side cores clear the recesses.':t<.81?'Ejector pins lift the buckles free.':'The pins return and the plates close for the next shot.';
  }
- if(note.textContent!==text)note.textContent=text;
+ if(!panel.classList.contains("live3") && id==="gearbox")text="Nominal reduction: 4:1 belt stage and 5:1 gear stage.";if(note.textContent!==text)note.textContent=text;
  }
  let playing=!matchMedia('(prefers-reduced-motion:reduce)').matches,t=0,last=0,frame;
  function run(now){if(last)t=(t+Math.min(70,now-last)/12000)%1;last=now;bar.value=t*1000;draw(t);frame=requestAnimationFrame(run)}
- function sync(){cancelAnimationFrame(frame);last=0;btn.textContent=playing?'Pause':'Play';if(playing&&panel.closest('article').matches(':target'))frame=requestAnimationFrame(run)}
+ function sync(){cancelAnimationFrame(frame);last=0;btn.textContent=playing?'Pause':'Play';if(playing&&panel.closest('article').id===location.hash.slice(1))frame=requestAnimationFrame(run)}
  btn.onclick=()=>{playing=!playing;sync()};bar.oninput=()=>{playing=false;t=bar.value/1000;sync();draw(t)};
  addEventListener('hashchange',sync);draw(0);sync()
 }
@@ -980,5 +989,151 @@ addEventListener('hashchange',()=>{if(location.hash!=='#case-viettel')document.q
 
 
 </script>
-</body>
+<script src="three.min.js"></script><script>
+(()=>{
+const T=window.THREE;if(!T)return;
+let renderer;
+try{renderer=new T.WebGLRenderer({antialias:true,alpha:true})}catch{return}
+const pi=Math.PI,V=T.Vector3,up=new V(0,1,0),blue=0x408acf,iron=0x354b62,steel=0xb9ccda,brass=0xff993e,jade=0x36c8aa,ink=0x182535;
+const materials=new Map(),geometry=new Map();
+function part(g,shape,color,x,y,z){
+ if(!materials.has(color))materials.set(color,new T.MeshStandardMaterial({color,metalness:.33,roughness:.38,side:T.DoubleSide}));
+ let a=new T.Mesh(shape,materials.get(color));a.position.set(x,y,z);g.add(a);return a
+}
+function geom(k,f){if(!geometry.has(k))geometry.set(k,f());return geometry.get(k)}
+function box(g,x,y,z,w,h,d,col){return part(g,geom('b',()=>new T.BoxGeometry()),col,x,y,z).scale.set(w,h,d)}
+function cyl(g,x,y,z,r,h,col,axis='y',n=32){
+ let m=part(g,geom(n,()=>new T.CylinderGeometry(1,1,1,n)),col,x,y,z);m.scale.set(r,h,r);
+ if(axis==='z')m.rotation.x=pi/2;if(axis==='x')m.rotation.z=pi/2;return m}
+function group(parent,x=0,y=0,z=0){let g=new T.Group();parent.add(g);g.position.set(x,y,z);return g}
+function corners(x,z,fn){for(let i of [-x,x])for(let j of [-z,z])fn(i,j)}
+function cast(root){
+ let swing=group(root,0,52,0),press=group(swing),arms=[];
+ for(let x of [-376,376]){
+ box(root,x,-389,0,80,62,1020,iron);
+ box(root,x,-178,0,48,395,112,blue);
+ box(root,x,-346,0,95,24,210,steel);
+ cyl(root,x,52,0,68,72,iron,'x');cyl(root,x,52,0,36,95,steel,'x');
+ box(swing,x*.84,0,0,15,550,300,iron);
+ cyl(swing,x*.92,0,0,29,84,steel,'x');
+ for(let z of [-105,105])for(let y of [-247,247])cyl(swing,x*.866,y,z,12,16,steel,'x',6);
+ let base=new V(x,-342,405),rod=cyl(root,0,0,0,15,1,steel),body=cyl(root,0,0,0,29,1,blue);
+ cyl(root,x,-342,405,34,80,iron,'x');
+ cyl(swing,x,-145,103,26,140,steel,'x');
+ arms.push(()=>{let end=new V(x,-145,103).applyQuaternion(swing.quaternion).add(swing.position),dir=end.clone().sub(base),len=dir.length();dir.normalize();
+ for(let [m,h] of [[rod,len],[body,250]]){m.position.copy(base).addScaledVector(dir,h/2);m.quaternion.setFromUnitVectors(up,dir);m.scale.y=h}})
+ }
+ for(let z of [-460,460])box(root,0,-389,z,710,62,70,iron);
+ for(let y of [-245,245])box(swing,0,y,0,620,36,395,blue);
+ corners(245,145,(x,z)=>{cyl(swing,x,0,z,17.5,555,steel);cyl(press,x,0,z,29,63,brass);cyl(swing,x,277,z,26,21,iron,'y',6)});
+ cyl(swing,0,366,0,50,207,iron);cyl(swing,0,276,0,75,27,steel);
+ let ram=cyl(swing,0,0,0,25,1,steel);
+ box(press,0,0,0,570,44,370,steel);box(press,0,-56,0,370,68,245,brass);box(swing,0,-189,0,370,76,245,brass);
+ for(let x of [-120,-60,0,60,120])box(swing,x,-150,0,22,7,185,iron);
+ return r=>{let h=39-100*(r(.03,.2)-r(.78,.95));press.position.y=h;ram.scale.y=249-h;ram.position.y=(249+h)/2;swing.rotation.x=-(r(.22,.44)-r(.54,.76))*pi/2;arms.forEach(f=>f())}
+}
+function mold(root){
+ let top=group(root),cavity=group(root),ej=group(root),pieces=group(root),slides=[];
+ box(root,0,-226,0,555,32,500,iron);
+ for(let x of [-213,213])box(root,x,-153,0,74,122,500,blue);
+ box(ej,0,-187,0,340,24,425,steel);
+ box(root,0,-64,0,500,64,500,blue);box(root,0,-41,0,500,18,500,steel);
+ box(cavity,0,-5,0,500,54,500,steel);box(cavity,0,38,0,500,32,500,blue);
+ box(top,0,68,0,500,28,500,iron);box(top,0,99,0,555,34,500,blue);
+ cyl(top,0,121,0,58,14,steel);cyl(top,0,133,0,20,22,brass);
+ corners(217,213,(x,z)=>{cyl(root,x,42,z,13,252,steel);cyl(top,x,116,z,22,12,iron,'y',6);cyl(cavity,x,26,z,22,65,brass)});
+ for(let z of [-150,0,150])for(let s of [-1,1]){
+ let x=s*95,slide=group(root);slides.push([slide,s]);
+ box(root,x,-29,z,113,6,79,iron);
+ for(let sign of [-1,1]){
+ box(pieces,x,-17,z+sign*29,99,15,10,brass);box(pieces,x+sign*45,-17,z,10,15,54,brass);
+ cyl(ej,x+sign*42,-103,z,5,157,steel)
+ }
+ box(pieces,x,-17,z,9,15,54,brass);
+ box(slide,164*s,-15,z,42,33,72,jade);box(slide,134*s,-16,z,32,9,24,jade);
+ let pin=cyl(cavity,173*s,-4,z,7,108,steel);pin.rotation.z=s*.4;
+ }
+ for(let x of [-153,-65,65,153]){cyl(root,x,-68,0,8,518,jade,'z');cyl(root,x,-68,254,13,20,iron,'z',6)}
+ return (r,t)=>{let o=r(.36,.57)-r(.81,.98),e=r(.58,.68)-r(.72,.8);top.position.y=213*o;cavity.position.y=145*o;
+ slides.forEach(([m,s])=>m.position.x=60*s*Math.min(1,2*o));ej.position.y=e*58;pieces.position.y=e*58;pieces.scale.y=.05+.95*r(.01,.2);pieces.visible=t<.715}
+}
+function wheel(g,n,tip,base,sign){
+ let verts=[],idx=[],pitch=200*n/130,profile=[[-.5,base],[-.34,base],[-.22,pitch],[-.12,tip],[.12,tip],[.22,pitch],[.34,base]],count=n*profile.length;
+ for(let k=0;k<=6;k++){
+ let z=(k/6-.5)*63;
+ for(let i=0;i<n;i++)for(let [f,r] of profile){
+ let q=(i+f)*2*pi/n+sign*z*Math.tan(12.83*pi/180)/pitch;
+ verts.push(r*Math.cos(q),r*Math.sin(q),z)
+ }}
+ for(let j=0;j<count;j++){
+ let b=(j+1)%count;
+ for(let k=0;k<6;k++){let a=k*count+j,d=k*count+b;idx.push(a,d,a+count,d,d+count,a+count)}
+ for(let k of [0,6]){let a=k*count;idx.push(a+j,a+b,7*count+(k?1:0))}
+ }
+ verts.push(0,0,-31.5,0,0,31.5);
+ let shape=new T.BufferGeometry();shape.setAttribute('position',new T.Float32BufferAttribute(verts,3));shape.setIndex(idx);
+ let flat=shape.toNonIndexed();flat.computeVertexNormals();part(g,flat,sign>0?brass:blue,0,0,0)
+}
+function gearbox(root){
+ let small=group(root,-170),large=group(root,30);
+ wheel(small,22,36.8,30.05,1);wheel(large,108,169.15,162.4,-1);
+ box(root,0,-191,0,506,22,232,iron);
+ for(let z of [-82,82]){box(root,0,-106,z,463,150,18,iron);box(root,0,-36,z,475,15,52,steel);
+ for(let x of [-217,-99,124,215])cyl(root,x,-23,z,8,11,steel,'y',6)}
+ for(let [g,x,r] of [[small,-170,15],[large,30,25]]){
+ cyl(g,0,0,0,r,314,steel,'z');box(g,0,r,124,9,6,58,iron);
+ for(let s of [-1,1]){
+ cyl(root,x,0,s*82,r+19,33,ink,'z');cyl(root,x,0,s*99,r+12,10,steel,'z');cyl(root,x,0,s*105,r+5,6,iron,'z');
+ cyl(g,0,0,s*36,r+6,10,iron,'z')}
+ }
+ for(let s of [-1,1]){
+ cyl(large,0,0,32*s,138,3,iron,'z');cyl(large,0,0,35*s,53,9,blue,'z');
+ for(let j=0;j<6;j++){let a=j*pi/3;let spoke=group(large);spoke.rotation.z=a;box(spoke,94,0,35*s,98,20,5,blue);cyl(large,66*Math.cos(a),66*Math.sin(a),s*40,7,9,steel,'z',6)}
+ }
+ let prev=0,loops=0;return (_,t)=>{if(prev>.95&&t<.05)loops++;prev=t;small.rotation.z=(t+loops)*2*pi*5;large.rotation.z=pi/108-small.rotation.z*22/108}
+}
+let current,frame,old=0;
+const el=renderer.domElement;
+el.style.cssText='width:100%;display:block;aspect-ratio:1.36;touch-action:none;cursor:grab';
+const views=new Map();
+function setup(panel){
+ const id=panel.dataset.kind,scene=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,1,6000),root=group(scene);
+ scene.add(new T.HemisphereLight(0xe2f3ff,0x8292b0,1.6));
+ for(let [x,y,z,power] of [[3,5,4,2.3],[-2,1,-4,2.1]]){let l=new T.DirectionalLight(0xffffff,power);l.position.set(x,y,z);scene.add(l)}
+ let update=({gearbox,casting:cast,mold})[id](root),span={casting:1470,mold:1080,gearbox:568}[id],angle=id==='gearbox'?.46:.67;
+ let v={panel,camera,scene,update,span,angle,yaw:angle,pitch:.39,zoom:1};
+ panel.querySelector('canvas').hidden=true;
+ let host=panel.querySelector('.space');host.replaceChildren(el);el.setAttribute('aria-label',id+' 3D model');panel.classList.add('live3');
+ panel.querySelectorAll('[data-camera]').forEach(b=>b.onclick=()=>{
+ let a=b.dataset.camera;if(a==='reset'){v.yaw=angle;v.pitch=.39;v.zoom=1}
+ else if(a==='front'){v.yaw=v.pitch=0}else v.zoom=Math.min(2.6,Math.max(.65,v.zoom*Number(a)));render()
+ });
+ panel.querySelector("input").addEventListener("input",render);return v
+}
+function render(){
+ if(!current)return;
+ let {camera:c,scene,span,yaw,pitch,zoom,update,panel}=current;
+ let t=panel.querySelector('input').value/1000;
+ const ramp=(a,b)=>.5-.5*Math.cos(pi*Math.min(1,Math.max(0,(t-a)/(b-a))));
+ update(ramp,t);
+ let h=span/(2*zoom);c.left=-h*1.36;c.right=-c.left;c.top=h;c.bottom=-h;
+ c.position.set(2000*Math.sin(yaw)*Math.cos(pitch),2000*Math.sin(pitch),2000*Math.cos(yaw)*Math.cos(pitch));c.lookAt(0,0,0);c.updateProjectionMatrix();
+ renderer.render(scene,c)
+}
+let drag;
+el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]};
+el.onlostpointercapture=()=>drag=null;
+el.onpointermove=e=>{if(!drag)return;current.yaw-=(e.clientX-drag[0])*.01;current.pitch=Math.max(-1.48,Math.min(1.48,current.pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY];render()};
+function tick(time){if(time-old>30 && current.panel.querySelector("button:not([data-camera])").textContent==="Pause"){render();old=time}frame=requestAnimationFrame(tick)}
+function route(){
+ cancelAnimationFrame(frame);let panel=document.getElementById(location.hash.slice(1))?.querySelector('.mechanism');current=null;if(!panel)return;
+ if(!views.has(panel))views.set(panel,setup(panel));
+ current=views.get(panel);panel.querySelector('.space').append(el);renderer.setSize(1224,900,false);render();frame=requestAnimationFrame(tick)
+}
+addEventListener('hashchange',route);route()
+})()
+
+
+
+</script></body>
 </html>
